@@ -62,3 +62,42 @@ The detection clause must claim the corrected, narrow thing: corpus-level member
 ## Next experiment, if marking is ever pursued
 
 Repeat run 9 with a 1% share but a **pre-registered paraphrase-pair watermark** (STAMP-style: release one of several rewritings, keep the others) rather than a rare-token mark. That is the only design in the literature with a reported clean null at sub-0.1% share, and the only one that could rescue detection below 10%.
+
+---
+
+# Part 2 — share curve and duplication (same day, `experiment_4_sweep.py`)
+
+Mixture held at 3,000 paragraphs, 3 epochs, TF-IDF matched control throughout, referee on 600 disjoint paragraphs. Raw: `results_sweep.json`, `run8.log`.
+
+## Share curve
+
+| Share of mixture | Owner docs | AUC | Welch p | TPR @5% FPR |
+|---|---|---|---|---|
+| 0.5% | 15 | 0.622 | 0.091 | 26.7% |
+| 1% | 30 | 0.613 | 0.062 | 16.7% |
+| 2% | 60 | 0.634 | 0.0063 | 18.3% |
+| 5% | 150 | 0.595 | 0.0026 | 13.3% |
+| 10% | 300 | 0.582 | 4.9e-4 | 10.3% |
+| 20% | 600 | 0.585 | 5.9e-7 | 8.5% |
+
+**The AUC does not move.** It sits at 0.58–0.63 across a 40× change in share. What changes is the number of documents we can put into the test, so the p-value falls because the audit gets more evidence — not because the signal gets stronger. This is the "power, not signal" distinction in *When Is Benchmark Contamination Detectable?* (arXiv 2608.07914): the smallest detectable exposure fraction depends on audit size and power, not on the per-item effect alone.
+
+Consequence: **there is no single share threshold to publish.** The honest statement is "detectable when share × number of protected documents is large enough", and any published claim must carry n with it.
+
+## Duplication — the finding that matters
+
+Same 1% share, same 30 documents, only the number of passes over them changes:
+
+| Passes over the 1% owner set | AUC | Welch p | TPR @5% FPR |
+|---|---|---|---|
+| 1× | 0.631 | 0.052 | 20.0% |
+| 3× | 0.762 | 6.2e-5 | 33.3% |
+| **10×** | **0.986** | **1.0e-35** | **93.3%** |
+
+Ten passes turns a marginal result into near-certainty. This is the superlinear duplication effect of Kandpal et al. (ICML 2022) — sequences seen ten times are regenerated orders of magnitude more often than sequences seen once — reproduced at our scale.
+
+**Practical reading for enforcement:** a corpus at 1% of a training mixture is undetectable when ingested once, and trivially detectable when a sloppy pipeline ingests it ten times. Mirrors, reposts, quotation, and re-crawls are the normal case, so the realistic threat is closer to the 3×–10× row than to the 1× row.
+
+## What changes in the licence
+
+The Policy sentence becomes: detection is claimed at corpus level, scales with how often the corpus was ingested as well as its share, and every finding is reported with the audit's sample size and achieved false-positive rate. No threshold number is published, because the sweep shows there isn't a stable one.
