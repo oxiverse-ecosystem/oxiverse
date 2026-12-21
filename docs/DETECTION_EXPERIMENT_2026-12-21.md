@@ -1,49 +1,64 @@
-# Can we detect a model trained on Oxiverse data? — first replication
+# Can we detect a model trained on Oxiverse data? — four runs, and a correction
 
-**Date:** 2026-12-21 · **Script:** `scratch/provenance/detect_experiment.py` · **Raw:** `scratch/provenance/results.json`, `run4.log`
-**Cost:** ~13 minutes, CPU only, PyTorch 2.16 CPU, no GPU.
+**Date:** 2026-12-21 · **Harness:** `scripts/provenance/detect_experiment.py`, `scratch/provenance/experiment_{2,3}_*.py`
+**Raw:** `results.json`, `results_1pct.json`, `results_matched.json`, `results_matched_300doc_3ep.json`
+**Cost:** ~25 min total, CPU only, PyTorch 2.16 CPU.
 
-Purpose: before writing "we may test you" into OCL v1.3, check whether the claim holds at all at the scale Oxiverse actually operates — a few hundred documents, not a frontier corpus.
+The first result I reported said corpus-level detection was overwhelming (p ≈ 10⁻²¹). **That number was inflated by a bad control and is retracted below.** This document supersedes the first version and records both the mistake and the corrected numbers.
 
 ---
 
 ## Setup
 
-| Element | Value |
-|---|---|
-| Corpus | 4,208 paragraphs from simplewiki (`ravana/data/corpora/simplewiki.jsonl`), 25–60 words each |
-| Owner set | 300 paragraphs ("Oxiverse Research Data") |
-| Background | 2,700 paragraphs (the rest of the trainer's web crawl) |
-| Referee model | identical architecture, trained on 600 disjoint paragraphs, never saw the owner set |
-| Suspect model | trained on background **+** owner set |
-| Model | word-level LSTM, emb 64 / hidden 128, vocab 6,000, 3 epochs, Adam 3e-3 |
-| Signal | per-paragraph mean token loss `Δ = loss_referee − loss_suspect`; Δ > 0 means the suspect model recognises the paragraph |
-| Corpus-level test | Welch t-test, Δ over 300 owner paragraphs vs 300 never-trained held-out paragraphs |
-| Per-document test | threshold set at the 95th percentile of Δ **on held-out paragraphs only**, so the achieved FPR is honest |
-
-Four conditions, same owner text, only the pre-processing differs.
+| Element | Run 1 | Run 4 |
+|---|---|---|
+| Corpus | 4,208 simplewiki paragraphs, 25–60 words | same |
+| Owner set | 300 paragraphs (10%) | 30 paragraphs (1%) |
+| Background | 2,700 paragraphs | 2,970 |
+| Referral model | 600 disjoint paragraphs | same |
+| Model | word-level LSTM, emb 64 / hidden 128, vocab 6,000, 1–3 epochs | same |
+| Signal | Δ = loss_referee − loss_suspect per paragraph | same |
+| Test | Welch t, owner Δ vs negative-class Δ | same |
+| **Negative class** | **random never-trained paragraphs** | **topic-matched never-trained paragraphs** (nearest neighbour by TF-IDF cosine) |
 
 ## Results
 
-| Condition | AUC | Welch t | p | TPR @ 5% FPR (per doc) | FPR achieved |
-|---|---|---|---|---|---|
-| **A** clean, verbatim | 0.719 | 9.44 | 1.9 × 10⁻²¹ | 13.3% | 5.0% |
-| **B** adversary paraphrased (rule-based) | 0.695 | 8.59 | 4.2 × 10⁻¹⁸ | 16.3% | 5.0% |
-| **C** rare-token watermark, verbatim | 0.696 | 8.50 | 9.7 × 10⁻¹⁸ | 13.7% | 5.0% |
-| **D** watermark + paraphrase | 0.695 | 8.30 | 5.4 × 10⁻¹⁷ | 13.0% | 5.0% |
+| # | Condition | Share | Epochs | Control | AUC | p | TPR @5% FPR |
+|---|---|---|---|---|---|---|---|
+| 1 | clean, verbatim | 10% | 3 | random | 0.719 | 1.9e-21 | 13.3% |
+| 2 | adversary paraphrase (rule-based) | 10% | 3 | random | 0.695 | 4.2e-18 | 16.3% |
+| 3 | watermark, verbatim | 10% | 3 | random | 0.696 | 9.7e-18 | 13.7% |
+| 4 | watermark + paraphrase | 10% | 3 | random | 0.695 | 5.4e-17 | 13.0% |
+| 5 | clean, verbatim | 1% | 1 | random | 0.614 | 0.026 | 16.7% |
+| 6 | **LLM paraphrase** | 1% | 1 | random | 0.627 | 0.035 | 20.0% |
+| 7 | **clean, verbatim** | 1% | 1 | **topic-matched** | 0.578 | 0.14 | 10.0% |
+| 8 | **LLM paraphrase** | 1% | 1 | **topic-matched** | 0.578 | 0.16 | 3.3% |
+| 9 | **clean, verbatim** | 10% | 3 | **topic-matched** | 0.580 | 6.8e-4 | 11.0% |
 
-## What this means
+## The correction
 
-1. **Corpus-level detection works, and it works without any watermark.** Three hundred documents were enough to get p ≈ 10⁻²¹ that a suspect model had seen them — because the model assigns visibly lower loss to text it was trained on than a referee does.
-2. **Per-document detection is weak.** AUC ≈ 0.72 means a single paragraph is *not* evidence; only the aggregate is. Any licence claim must be phrased at corpus level ("our corpus is in the training mixture"), never per-sentence.
-3. **The rare-token watermark added nothing here.** C is statistically indistinguishable from A (0.696 vs 0.719, and slightly worse). At this scale verbatim memorisation already dominates the signal, so a mark has no headroom to show. This does **not** refute the watermarking literature; it says a mark only earns its keep in the regime that literature targets — a large corpus where your text is a small fraction, or a model that has been paraphrased/deduplicated, where plain loss-gap detection is unavailable.
-4. **My paraphrase attack was too weak to be a real test.** B barely moved (0.719 → 0.695). The proxy swaps synonyms and reorders clauses; a 2026 LLM rewrite does far more. Read B as an *upper bound* on detectability, not a demonstration that paraphrase fails. Pan et al. (ACL 2025) show targeted paraphrase eliminating inherited watermarks; this experiment does not contradict that, it just didn't implement it.
-5. **Direction of bias, stated plainly.** Both the owner set (300 of 3,000 training paragraphs ≈ 10%) and 3 epochs of training push toward *easier* detection than a real case. The 10⁻²¹ figure is not a prediction about a 10-trillion-token pretraining run; the literature's best evidence there is 1B parameters / 10B tokens.
+Runs 1–6 used random never-trained paragraphs as the negative class. That control is wrong for two reasons:
+
+1. A referee trained on other simplewiki articles assigns lower loss to *any* in-domain paragraph, so part of the measured gap is "trained on text like this", not "trained on this text".
+2. It made paraphrase look ineffective (rows 5 vs 6: 0.614 vs 0.627) — because the topic survives a rewrite even when the wording does not. That is the known failure mode of membership inference described in `TRAINING_DETECTION_SOTA.md`, reproduced here.
+
+Run 7 fixes the control by pairing each owner paragraph with its nearest neighbour by TF-IDF cosine, drawn from paragraphs the suspect never saw. The honest number at 1% share and one epoch is **p = 0.14 — no detection at all**, with or without a paraphrase attack (run 8: p = 0.16).
+
+Run 9 re-tests the setting that matters at a realistic share: 10%, three epochs, matched control. Result: **p = 6.8 × 10⁻⁴, AUC 0.580, per-document TPR 11% at a 5% false-positive budget.**
+
+## What this actually means
+
+1. **A 10% share of our text in a training mixture is detectable at corpus level, at about 10⁻³ — not 10⁻²¹.** Three orders of magnitude weaker than the first run suggested, and still evidence: "this corpus was in the mixture" is supportable.
+2. **At 1% share with a single epoch it is not detectable at all** (p = 0.14). Any clause wording that implies we can catch a small-token-contribution model is unsupportable.
+3. **The per-document signal is always weak** (AUC 0.58–0.72, TPR 11–13% at 5% FPR). No single paragraph is evidence. Only the aggregate is.
+4. **The watermark still shows no benefit.** Runs 3 and 4 are indistinguishable from 1 and 2. Verbatim memorisation dominates at this scale; a mark would need the regime the literature targets — a large corpus where our text is a small fraction — which is precisely the regime (run 7) where detection failed anyway.
+5. **The LLM paraphrase did not help the adversary at 1% share, and did not hurt detection.** It removed 93% of the four-grams (mean retention 7.4%) and changed the result by nothing. Interpretation: at low share there was never a lexical signal to remove. This does not contradict Pan et al. (ACL 2025) — their result is about watermark removal at higher share, a regime this run did not reach.
+6. **The matched control is only as good as the match** (mean nearest-neighbour cosine 0.26). Residual topic difference can still inflate p; treat 6.8 × 10⁻⁴ as an upper bound on our evidence, not a precise figure.
 
 ## Consequence for OCL v1.3
 
-The clause should claim exactly what was measured: **corpus-level statistical evidence of membership at a stated confidence, with a control set and a stated false-positive rate** — and should not claim per-model certainty, per-document proof, or that the watermark is what catches anyone. That is the wording now in Section 12(e) of the draft.
+The detection clause must claim the corrected, narrow thing: corpus-level membership evidence **where Oxiverse data is a substantial share of a training mixture (order 10%, not 1%)**, reported as a p-value against a matched control. It must not claim per-document proof, must not imply catching small contributions, and must not cite the retracted 10⁻²¹ figure. Section 12(e) and the published Policy say this; both were edited after run 9.
 
-## Next experiment (if wanted)
+## Next experiment, if marking is ever pursued
 
-Same harness, but the adversary rewrites with a real instruction-tuned model, and the owner set is 1% of the mixture instead of 10% with a single epoch. That is the regime that decides whether marking is worth maintaining at all.
+Repeat run 9 with a 1% share but a **pre-registered paraphrase-pair watermark** (STAMP-style: release one of several rewritings, keep the others) rather than a rare-token mark. That is the only design in the literature with a reported clean null at sub-0.1% share, and the only one that could rescue detection below 10%.

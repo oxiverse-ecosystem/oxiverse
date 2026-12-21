@@ -1,0 +1,20 @@
+{
+  "A_clean_1pct": {
+    "n": 30,
+    "auc": 0.614,
+    "t": 1.94,
+    "p": 0.02611267633628046,
+    "tpr_at_5pct": 0.167,
+    "mean_gap_owner": 0.5745,
+    "mean_gap_heldout": 0.4602
+  },
+  "B_llm_paraphrased_1pct": {
+    "n": 30,
+    "auc": 0.627,
+    "t": 1.82,
+    "p": 0.03462011291008114,
+    "tpr_at_5pct": 0.2,
+    "mean_gap_owner": 0.619,
+    "mean_gap_heldout": 0.5035
+  }
+}

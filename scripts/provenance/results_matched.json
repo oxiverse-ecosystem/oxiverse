@@ -1,0 +1,20 @@
+{
+  "A_clean_1pct_matched": {
+    "n": 30,
+    "auc_vs_matched_control": 0.578,
+    "mean_gap_owner": -0.024,
+    "mean_gap_control": -0.1424,
+    "t_owner_vs_referee": 1.08,
+    "p": 0.1398622691758662,
+    "tpr_at_5pct": 0.1
+  },
+  "B_llm_paraphrased_1pct_matched": {
+    "n": 30,
+    "auc_vs_matched_control": 0.578,
+    "mean_gap_owner": -0.42,
+    "mean_gap_control": -0.5826,
+    "t_owner_vs_referee": 0.99,
+    "p": 0.16184861093343283,
+    "tpr_at_5pct": 0.033
+  }
+}

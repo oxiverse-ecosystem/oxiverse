@@ -238,7 +238,7 @@ Licensor does not claim that detection is certain. Detection is statistical evid
 
 **(h) Publication of results.** Licensor publishes annually, in aggregate and without identifying any individual licensee except as required by law: how many licensees were tested, how many anomalies were found, and how each was resolved or is being resolved.
 
-**(i) No implied licence; no training-only licence.** Nothing in this License grants a licence to use Research Data for Training Use on a Closed Model under any condition, price, or commercial arrangement other than a separate written agreement signed by Licensor. A Commercial License under Section 2A(b-i) covers the **Software**; it does **not**, by itself, cover Research Data. Any permission to train a Closed Model on Research Data requires a separate **Data Training License**.
+**(i) No implied licence; no commercial path for Closed-Model training.** Training Use on a Closed Model is prohibited outright by Section 12(b-i), and **no licence, price, fee, subscription, or commercial arrangement offered by Licensor creates any exception to that prohibition**. A Commercial License under Section 2A(b-i), a hosted API subscription under Section 2A(a), and any other Oxiverse offering cover the **Software and the hosted service only**; they do **not** cover Research Data and do **not** permit Training Use on a Closed Model. The only lawful route to Closed-Model Training Use is to release the resulting weights openly under Section 12(b-ii), or to obtain a separate written instrument signed by Licensor that expressly says it varies this Section — nothing else does, and Licensor is under no obligation to offer one.
 
 **(j) Relationship to the Software grant.** Using Research Data does not make a model a derivative work of the Software. Section 1(ii) (Service Consumption) is unaffected: an independent product that consumes Oxiverse APIs remains free to license itself however it wishes. What this Section governs is ingestion of the data, not consumption of the service.
 
@@ -261,7 +261,7 @@ Where breach is established by detection under Section 12(e), the detection resu
 
 **Q: Can I train a model on Oxiverse Research Data?**
 
-If the model's weights are released openly — OSI-approved or OCL — yes, under Section 12(b-ii): tell us before the run, credit us in the model card, pass the same terms downstream, and report afterwards. If the model stays closed, no: a separate Data Training License is required, whether or not you charge for the model.
+If the model's weights are released openly — OSI-approved or OCL — yes, under Section 12(b-ii): tell us before the run, credit us in the model card, pass the same terms downstream, and report afterwards. If the model stays closed, no. There is no paid exception, no licence to buy, and no subscription that changes this (Section 12(i)).
 
 **Q: Does "training" include evaluating or benchmarking?**
 
@@ -277,7 +277,7 @@ No. Section 12(e) says detection is statistical evidence, not a certificate of i
 
 **Q: I bought a Commercial License for closed-source self-hosting. Does that cover training on the data?**
 
-No. A Commercial License covers running the Software (Section 2A(b-i)). Training a closed model on Research Data needs a separate Data Training License (Section 12(i)).
+No. A Commercial License covers running the Software (Section 2A(b-i)); it does not cover Research Data, and no Oxiverse offering permits training a closed model on it (Section 12(i)).
 
 **Q: Can I use OCL software for my student project or portfolio?**
 Yes. That's a Non-Commercial Purpose. Just keep the license intact, share source, and uphold privacy-by-design.

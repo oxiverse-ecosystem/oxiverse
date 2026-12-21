@@ -20,6 +20,7 @@ Evidence base: `docs/PROVENANCE_WATERMARKING.md`, `docs/TRAINING_DETECTION_SOTA.
 | 5 | **Audit and reporting** rights, records retention | A detection claim with no right to look at records is unenforceable in practice. |
 | 6 | **Machine-readable reservation** (`Content-Usage`, robots.txt, DSM Art. 4(3)) | Only reservation with legal force in any jurisdiction (EU). |
 | 7 | New **Section 13** (consequences specific to data misuse) | v1.2's termination clause is about code; data breach needs deletion-of-derived-models language. |
+| 8 | **No paid exception** — closed-model training is prohibited outright (decided 2026-12-21) | A priced Data Training Licence was drafted and rejected: no price, no sale. Section 12(i) now says no offering of any kind creates permission. |
 
 Nothing in v1.2 is weakened. Sections 1–11 keep their numbering so existing references stay valid.
 
@@ -90,7 +91,7 @@ Insert after the "Each version is self-contained" paragraph:
 >
 > **(h) Publication of results.** Licensor publishes annually, in aggregate and without identifying any individual licensee except as required by law: how many licensees were tested, how many anomalies were found, and how each was resolved or is being resolved.
 >
-> **(i) No implied licence; no training-only licence.** Nothing in this License grants a licence to use Research Data for Training Use on a Closed Model under any condition, price, or commercial arrangement other than a separate written agreement signed by Licensor. A Commercial License under Section 2A(b-i) covers the **Software**; it does **not**, by itself, cover Research Data. Any permission to train a Closed Model on Research Data requires a separate **Data Training License**.
+> **(i) No implied licence; no commercial path for Closed-Model training.** Training Use on a Closed Model is prohibited outright by Section 12(b-i), and **no licence, price, fee, subscription, or commercial arrangement offered by Licensor creates any exception to that prohibition**. A Commercial License under Section 2A(b-i), a hosted API subscription under Section 2A(a), and any other Oxiverse offering cover the **Software and the hosted service only**; they do **not** cover Research Data and do **not** permit Training Use on a Closed Model. The only lawful route to Closed-Model Training Use is to release the resulting weights openly under Section 12(b-ii), or to obtain a separate written instrument signed by Licensor that expressly says it varies this Section — nothing else does, and Licensor is under no obligation to offer one.
 >
 > **(j) Relationship to the Software grant.** Using Research Data does not make a model a derivative work of the Software. Section 1(ii) (Service Consumption) is unaffected: an independent product that consumes Oxiverse APIs remains free to license itself however it wishes. What Section 12 governs is ingestion of the data, not consumption of the service.
 
@@ -114,7 +115,7 @@ Insert after the "Each version is self-contained" paragraph:
 ## 4. New FAQ entries (appended to Quick FAQ)
 
 > **Q: Can I train a model on Oxiverse Research Data?**
-> If the model's weights are released openly — OSI-approved or OCL — yes, under Section 12(b-ii): tell us before the run, credit us in the model card, pass the same terms downstream, and report afterwards. If the model stays closed, no: a separate Data Training License is required, whether or not you charge for the model.
+> If the model's weights are released openly — OSI-approved or OCL — yes, under Section 12(b-ii): tell us before the run, credit us in the model card, pass the same terms downstream, and report afterwards. If the model stays closed, no. There is no paid exception, no licence to buy, and no subscription that changes this (Section 12(i)).
 
 > **Q: Does "training" include evaluating or benchmarking?**
 > Yes. Section 12(b) treats using Research Data as a test set, benchmark, or evaluation harness as Training Use, because that is how a closed model quietly absorbs a corpus without copying a line of it.
@@ -126,7 +127,7 @@ Insert after the "Each version is self-contained" paragraph:
 > No. Section 12(e) says detection is statistical evidence, not a certificate of innocence. Non-detection means we could not establish Training Use at the stated confidence — nothing more.
 
 > **Q: I bought a Commercial License for closed-source self-hosting. Does that cover training on the data?**
-> No. A Commercial License covers running the Software (Section 2A(b-i)). Training a closed model on Research Data needs a separate Data Training License (Section 12(i)).
+> No. A Commercial License covers running the Software (Section 2A(b-i)); it does not cover Research Data, and no Oxiverse offering permits training a closed model on it (Section 12(i)).
 
 ---
 
@@ -138,7 +139,7 @@ This is the disclosure half, published separately and referenced by Section 12(e
 >
 > **What we do.** Research Data released by Oxiverse carries markers that are designed to survive training. We test models for those markers when we have a reason to, and we describe the strength of that test here so nobody — including us — can overstate it.
 >
-> **What we claim.** Membership evidence is claimed at corpus level, never per document. In Oxiverse's own replication (`docs/DETECTION_EXPERIMENT_2026-12-21.md`), a 10% share of Research Data in a training mixture was detected at p ≈ 10⁻²¹ with a 5% false-positive control set, while single documents reached only AUC ≈ 0.72 — i.e. no single paragraph is evidence, the corpus is. Published results extend comparable evidence down to a 5% mark rate after fine-tuning. Below that share, or after a paraphrase pipeline, detection becomes unreliable. **We claim statistical evidence, not proof.**
+> **What we claim.** Membership evidence is claimed at corpus level, never per document, and only where Research Data is a substantial share of the training mixture. In Oxiverse's own replication (`docs/DETECTION_EXPERIMENT_2026-12-21.md`), a 10% share was detectable at p ≈ 7 × 10⁻⁴ against a topic-matched control, while a 1% share was not detectable at all (p ≈ 0.14) and single documents never exceeded AUC ≈ 0.58. Published results extend comparable evidence to a 5% mark rate after fine-tuning. Below those shares, or after a paraphrase pipeline, detection becomes unreliable. **We claim statistical evidence, not proof.**
 >
 > **What we publish.** The marker classes (statistical feature-space markers in released text, rare-token watermarks, verbatim canary strings); the confidence level and false-positive rate we accept before contacting a party; the multiplicity correction we apply when testing many candidate models; and an annual aggregate report of tests, findings and resolutions.
 >
@@ -163,13 +164,13 @@ This is the disclosure half, published separately and referenced by Section 12(e
 
 **Honest limits to restate publicly if challenged:** detection is a p-value; paraphrasing defeats most marks; absence of detection proves nothing; and an audit right is only as strong as the jurisdiction that will enforce it (India: contract-based, no sui generis database right, no TDM exception — see `docs/DATA_LICENSE_LANDSCAPE.md` §4).
 
-**Own measurement, first pass (2026-12-21).** Four conditions, word-level LSTM, 300 owner paragraphs: clean 0.719 AUC / p ≈ 10⁻²¹; adversary-paraphrased 0.695; rare-token-watermarked 0.696; watermarked-then-paraphrased 0.695. Read: corpus-level detection is real and needs no watermark; per-document detection is weak; the watermark showed no measurable benefit at this scale, and the rule-based paraphrase used was too weak to be a fair test of the attack. Both effects bias this run toward easy detection — do not quote the p-value as a property of a real pretraining run.
+**Own measurement (2026-12-21), including a retraction.** The first pass reported p ≈ 10⁻²¹ at a 10% share; that used random never-trained paragraphs as the negative class and measured topic overlap, not membership. With a topic-matched control the same setting gives p ≈ 7 × 10⁻⁴ (AUC 0.58), and at a 1% share *nothing* is detectable (p ≈ 0.14), with or without an LLM paraphrase attack. The rare-token watermark showed no measurable benefit in any condition. Nine conditions, four runs, raw results in `scratch/provenance/`. **The clause cites the corrected numbers only.**
 
 ---
 
 ## 7. Open questions for Likhith
 
-1. **Price/scope of the Data Training License** — flat fee, per-model, or revenue share? Section 12(i) creates the category; the page needs a number before publication.
+1. ~~Price/scope of the Data Training License~~ — **decided 2026-12-21: no paid path.** Closed-model training is prohibited outright; Section 12(i) states that no offering creates an exception. Nothing to price.
 2. **Liquidated damages figure**, if any, must be a genuine pre-estimate (Indian Contract Act s.74). Otherwise leave it out (current draft leaves it out).
 3. **Whether v1.3 applies to data already released under v1.2.** Current draft: only data released on or after the v1.3 date. Retroactive is weak and looks bad.
 4. **Counsel check** on Section 12(b-ii) notice-before-training reading as a restraint of trade under s.27, and on whether "evaluation counts as training" survives an Indian fair-dealing argument.

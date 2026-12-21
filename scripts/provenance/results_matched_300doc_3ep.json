@@ -1,0 +1,11 @@
+{
+  "A_clean_300doc_matched": {
+    "n": 300,
+    "auc_vs_matched_control": 0.58,
+    "mean_gap_owner": 0.0384,
+    "mean_gap_control": -0.13,
+    "t_owner_vs_referee": 3.2,
+    "p": 0.0006770649842559328,
+    "tpr_at_5pct": 0.11
+  }
+}
