@@ -34,7 +34,7 @@ export default async function AdminDashboardPage() {
   const session = await getServerSession(authOptions)
 
   if (!session?.user) {
-    redirect('/admin/login')
+    redirect('/login')
   }
 
   const [

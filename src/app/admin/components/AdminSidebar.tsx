@@ -151,7 +151,7 @@ export default function AdminSidebar({ onClose }: { onClose?: () => void }) {
         </div>
 
         <button
-          onClick={() => signOut({ callbackUrl: '/admin/login' })}
+          onClick={() => signOut({ callbackUrl: '/login' })}
           className="flex items-center justify-center gap-2 w-full px-3 py-1.5 text-xs font-medium text-zinc-400 rounded-md hover:bg-rose-500/10 hover:text-rose-400 hover:border-rose-500/20 border border-transparent transition-all cursor-pointer"
         >
           <LogOut className="w-3.5 h-3.5" />
