@@ -3,13 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
-    "start": "next start",
+    "dev": "dotenvx run -- next dev",
+    "build": "prisma generate && dotenvx run --ignore=MISSING_ENV_FILE -- next build",
+    "start": "dotenvx run -- next start",
     "lint": "next lint",
-    "db:push": "prisma db push",
-    "db:studio": "prisma studio",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:push": "dotenvx run -- prisma db push",
+    "db:studio": "dotenvx run -- prisma studio",
+    "db:seed": "dotenvx run -- tsx prisma/seed.ts",
+    "env:pull": "node scripts/supabase-env.mjs",
+    "env:encrypt": "dotenvx encrypt",
+    "env:decrypt": "dotenvx decrypt",
+    "env:edit": "dotenvx decrypt && node scripts/supabase-env.mjs && dotenvx encrypt",
+    "db:check": "dotenvx run -- node scripts/db-check.cjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -23,7 +28,6 @@
     "@tailwindcss/typography": "^0.5.19",
     "@types/node": "^25.5.0",
     "@types/react": "^19.2.14",
-    "@vercel/speed-insights": "^2.0.0",
     "autoprefixer": "^10.4.27",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
@@ -49,6 +53,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@dotenvx/dotenvx": "^2.38.2",
     "@types/bcryptjs": "^2.4.6",
     "@types/uuid": "^10.0.0",
     "prisma": "^5.22.0",

@@ -130,15 +130,10 @@ export default function PrivacyContent() {
           <section className="mb-12">
             <h2>Analytics &amp; Tracking</h2>
             <p>
-              We do not use advertising or behavioural third-party analytics — no Google Analytics, no Meta
-              Pixel, no ad pixels, and no cross-site tracking. We do <strong>not</strong> build profiles of you,
-              target advertising at you, or sell your data.
-            </p>
-            <p>
-              We use <strong>Vercel Speed Insights</strong> to understand performance (page-load and interaction
-              metrics) so we can keep the site fast. It is a first-party performance tool, not an advertising or
-              behavioural tracker, and it is not used to build advertising profiles. If you would prefer not to
-              have performance diagnostics collected, you can [BLOCKER: state the actual opt-out route here].
+              We do not use third-party analytics, advertising pixels, or behavioural tracking — no Google
+              Analytics, no Meta Pixel, no ad pixels, and no cross-site tracking. We do <strong>not</strong> build
+              profiles of you, target advertising at you, or sell your data. Our success is measured by utility,
+              not by harvesting user metrics.
             </p>
             <p>
               Our affiliate click records are separate: they contain no IP address, cookie, device fingerprint,

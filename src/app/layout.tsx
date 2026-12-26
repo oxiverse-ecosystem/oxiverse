@@ -5,7 +5,6 @@ import { ToastProvider } from '@/lib/providers/ToastProvider'
 import { AuthProvider } from '@/lib/providers/AuthProvider'
 import ScrollProgressBar from '@/components/ui/ScrollProgressBar'
 import { SmoothScrollProvider } from '@/lib/providers/SmoothScrollProvider'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import { getOclVersionLabel } from '@/lib/license'
 
 const archivo = Archivo({
@@ -289,7 +288,6 @@ export default async function RootLayout({
             </ToastProvider>
           </AuthProvider>
         </div>
-        <SpeedInsights />
       </body>
     </html>
   )
