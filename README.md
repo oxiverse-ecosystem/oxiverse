@@ -87,7 +87,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000)
 
-Access admin panel at [http://localhost:3000/admin/login](http://localhost:3000/admin/login)
+Access admin panel at [http://localhost:3000/login](http://localhost:3000/login)
 
 ---
 
@@ -158,7 +158,7 @@ prisma/
 
 ## 🔐 Admin Login
 
-Access the admin panel at `/admin/login`
+Access the admin panel at `/login`
 
 **Default credentials (change after first login!):**
 - Email: `admin@oxiverse.com`

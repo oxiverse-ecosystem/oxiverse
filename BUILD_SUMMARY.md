@@ -56,7 +56,7 @@
 - `/api/research/[id]/route.ts` - Research CRUD
 
 ### Admin Pages
-- `/admin/login/page.tsx` - Login page
+- `/login/page.tsx` - Login page (moved out of the admin tree)
 - `/admin/dashboard/page.tsx` - Dashboard overview
 - `/admin/dashboard/layout.tsx` - Admin layout
 - `/admin/blog/page.tsx` - Blog list
@@ -130,7 +130,7 @@ npm run dev
 
 Visit:
 - Homepage: http://localhost:3000
-- Admin Login: http://localhost:3000/admin/login
+- Admin Login: http://localhost:3000/login
 - Use credentials: `admin@oxiverse.com` / `admin123`
 
 ### Step 4: Create Content (optional)

@@ -242,7 +242,7 @@ git push -u origin main
    - Update DNS records as instructed
 
 3. **Test Admin Login**
-   - Visit `https://your-app.vercel.app/admin/login`
+   - Visit `https://your-app.vercel.app/login`
    - Login with admin credentials
    - Test creating a blog post
 
