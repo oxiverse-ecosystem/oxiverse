@@ -6,11 +6,13 @@ import { slugify } from '@/lib/utils'
 import { revalidatePath } from 'next/cache'
 import { requireAdmin } from '@/lib/auth'
 
-// GET /api/blog/[id] - Get a single blog post
+// GET /api/blog/[id] - Get a single blog post (admin only: drafts are not public)
 export async function GET(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
+  const guard = await requireAdmin()
+  if (guard) return guard
   try {
     const blog = await prisma.blog.findUnique({
       where: { id: params.id },
@@ -57,7 +59,7 @@ export async function PUT(
     }
 
     const body = await request.json()
-    const { title, excerpt, content, published, imageUrl, imageDisplay, categoryId, tags } = body
+    const { title, slug, excerpt, content, published, imageUrl, imageDisplay, categoryId, tags } = body
 
     const existing = await prisma.blog.findUnique({ where: { id: params.id } })
     if (!existing) {
@@ -68,15 +70,49 @@ export async function PUT(
     }
 
     const updateData: any = {}
+
+    // Slug is independent of the title. Retitling a published post must NOT
+    // silently move its URL (that 404s every inbound link); a slug change is
+    // explicit, collision-checked, and leaves a permanent redirect behind.
+    if (slug !== undefined && slug !== existing.slug) {
+      const nextSlug = slugify(String(slug))
+      if (!nextSlug) {
+        return NextResponse.json({ error: 'Slug cannot be empty' }, { status: 400 })
+      }
+      const slugTaken = await prisma.blog.findUnique({ where: { slug: nextSlug } })
+      if (slugTaken) {
+        return NextResponse.json(
+          { error: 'Another post already uses this slug' },
+          { status: 409 }
+        )
+      }
+      await prisma.slugRedirect.upsert({
+        where: { oldPath: `/blog/${existing.slug}` },
+        update: { newPath: `/blog/${nextSlug}`, type: 'blog' },
+        create: {
+          oldPath: `/blog/${existing.slug}`,
+          newPath: `/blog/${nextSlug}`,
+          type: 'blog',
+        },
+      })
+      updateData.slug = nextSlug
+    }
+
     if (title && title !== existing.title) {
       updateData.title = title
-      updateData.slug = slugify(title)
     }
     if (excerpt !== undefined) updateData.excerpt = excerpt
     if (content !== undefined) updateData.content = content
     if (published !== undefined) {
       updateData.published = published
-      updateData.publishedAt = published ? new Date() : null
+      // publishedAt is the FIRST publish time. Only advance it on the
+      // unpublished -> published transition; a normal save of a live post must
+      // not rewrite the date (it drives feeds, JSON-LD and sitemap lastmod).
+      if (published && !existing.published) {
+        updateData.publishedAt = new Date()
+      } else if (published && !existing.publishedAt) {
+        updateData.publishedAt = new Date()
+      }
     }
     if (imageUrl !== undefined) updateData.imageUrl = imageUrl
     if (imageDisplay !== undefined) updateData.imageDisplay = imageDisplay

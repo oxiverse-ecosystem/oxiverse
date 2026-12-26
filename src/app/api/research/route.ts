@@ -8,15 +8,28 @@ import { requireAdmin } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
 
-// GET /api/research - List all research papers
+// GET /api/research - List research papers
+//
+// Same visibility rule as /api/blog: published only by default; drafts require
+// an admin session (?published=false|all).
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
-    const published = searchParams.get('published')
+    const scope = searchParams.get('published')
     const limit = Math.max(1, Math.min(100, parseInt(searchParams.get('limit') || '10') || 10))
     const page = Math.max(1, parseInt(searchParams.get('page') || '1') || 1)
 
-    const where = published !== null ? { published: published === 'true' } : {}
+    if (scope === 'false' || scope === 'all') {
+      const guard = await requireAdmin()
+      if (guard) return guard
+    }
+
+    const where = scope === 'all' ? {} : { published: scope === 'false' ? false : true }
+
+    // Author email is administrative data: only an authenticated admin sees it.
+    const authorSelect = (scope === 'false' || scope === 'all')
+      ? { id: true, name: true, email: true }
+      : { id: true, name: true }
 
     const [papers, total] = await Promise.all([
       prisma.researchPaper.findMany({
@@ -26,7 +39,7 @@ export async function GET(request: NextRequest) {
         orderBy: { createdAt: 'desc' },
         include: {
           author: {
-            select: { id: true, name: true, email: true },
+            select: authorSelect,
           },
         },
       }),

@@ -7,6 +7,8 @@ export const dynamic = 'force-dynamic'
 
 // GET /api/admin/banners/[id] — get a single banner
 export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+  const guard = await requireAdmin()
+  if (guard) return guard
   try {
     const banner = await prisma.banner.findUnique({ where: { id: params.id } })
     if (!banner) {

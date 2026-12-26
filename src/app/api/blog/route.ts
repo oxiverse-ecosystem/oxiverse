@@ -8,15 +8,33 @@ import { requireAdmin } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
 
-// GET /api/blog - List all blog posts
+// GET /api/blog - List blog posts
+//
+// Visibility rule: the public default is PUBLISHED ONLY. Drafts require an
+// admin session, because an unauthenticated bare GET otherwise returns every
+// unpublished post (with author emails) to anyone who asks.
+//   ?published=true   -> published only (public)
+//   ?published=false  -> drafts only   (admin)
+//   ?published=all    -> everything    (admin, used by the /admin list)
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
-    const published = searchParams.get('published')
+    const scope = searchParams.get('published')
     const limit = Math.max(1, Math.min(100, parseInt(searchParams.get('limit') || '10') || 10))
     const page = Math.max(1, parseInt(searchParams.get('page') || '1') || 1)
 
-    const where = published !== null ? { published: published === 'true' } : {}
+    if (scope === 'false' || scope === 'all') {
+      const guard = await requireAdmin()
+      if (guard) return guard
+    }
+
+    const where = scope === 'all' ? {} : { published: scope === 'false' ? false : true }
+
+    // Author email is administrative data: only an authenticated admin sees it.
+    // A public listing must not hand out the editor's address.
+    const authorSelect = (scope === 'false' || scope === 'all')
+      ? { id: true, name: true, email: true }
+      : { id: true, name: true }
 
     const [blogs, total] = await Promise.all([
       prisma.blog.findMany({
@@ -26,7 +44,7 @@ export async function GET(request: NextRequest) {
         orderBy: { createdAt: 'desc' },
         include: {
           author: {
-            select: { id: true, name: true, email: true },
+            select: authorSelect,
           },
           category: {
             select: { name: true }

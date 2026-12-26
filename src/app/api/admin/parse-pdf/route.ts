@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import pdfParse from 'pdf-parse'
+// pdf-parse v2 ships a PDFParse class, not a default callable. The old
+// `import pdfParse from 'pdf-parse'` resolved to undefined and made every
+// PDF import throw at runtime (the build hid it via ignoreBuildErrors).
+import { PDFParse } from 'pdf-parse'
 import { requireAdmin } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
@@ -141,18 +144,35 @@ export async function POST(request: NextRequest) {
     }
 
     const arrayBuffer = await file.arrayBuffer()
-    const buffer = Buffer.from(arrayBuffer)
 
-    const parsed = await pdfParse(buffer)
-    const { title, abstract, markdown } = cleanPdfTextToMarkdown(parsed.text)
+    const parser = new PDFParse({ data: new Uint8Array(arrayBuffer) })
+    let text = ''
+    let pageCount = 0
+    let info: any = {}
+    try {
+      const textResult = await parser.getText()
+      text = textResult.text
+      pageCount = textResult.total
+      // Metadata is a nice-to-have; never fail the whole import for it.
+      try {
+        const infoResult = await parser.getInfo()
+        info = infoResult?.info ?? {}
+      } catch {
+        info = {}
+      }
+    } finally {
+      await parser.destroy().catch(() => {})
+    }
+
+    const { title, abstract, markdown } = cleanPdfTextToMarkdown(text)
 
     return NextResponse.json({
       success: true,
       title: title || file.name.replace(/\.pdf$/i, ''),
       abstract,
       markdown,
-      pageCount: parsed.numpages,
-      info: parsed.info || {},
+      pageCount,
+      info,
     })
   } catch (error: any) {
     console.error('Error parsing PDF:', error)

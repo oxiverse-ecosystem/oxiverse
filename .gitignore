@@ -20,7 +20,14 @@ node_modules/
 .vscode/
 
 # Environment Variables
-.env
+#
+# `.env` is committed ENCRYPTED (dotenvx) — it is safe to share/back up.
+# `.env.keys` holds the PRIVATE decryption key: never commit it, never sync it
+# to the same place as `.env`. Lose it and every encrypted .env is unreadable.
+.env.keys
+.env.v2
+.v2.env.keys
+# plaintext locals still win over `.env` for one-off overrides
 .env.local
 .env.development.local
 .env.test.local
@@ -56,3 +63,5 @@ __pycache__/
 
 # Redundant favicon backup (duplicate of public/)
 /favicons/
+.vercel
+.env*

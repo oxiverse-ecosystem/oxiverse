@@ -7,6 +7,8 @@ export const dynamic = 'force-dynamic'
 
 // GET /api/admin/pages/[id] — get a single page
 export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+  const guard = await requireAdmin()
+  if (guard) return guard
   try {
     const page = await prisma.cmsPage.findUnique({
       where: { id: params.id },

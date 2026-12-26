@@ -6,11 +6,13 @@ import { slugify } from '@/lib/utils'
 import { revalidatePath } from 'next/cache'
 import { requireAdmin } from '@/lib/auth'
 
-// GET /api/research/[id] - Get a single research paper
+// GET /api/research/[id] - Get a single research paper (admin only: drafts are not public)
 export async function GET(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
+  const guard = await requireAdmin()
+  if (guard) return guard
   try {
     const paper = await prisma.researchPaper.findUnique({
       where: { id: params.id },
@@ -57,7 +59,7 @@ export async function PUT(
     }
 
     const body = await request.json()
-    const { title, abstract, content, pdfUrl, published, imageUrl, imageDisplay, categoryId, tags } = body
+    const { title, slug, abstract, content, pdfUrl, published, imageUrl, imageDisplay, categoryId, tags } = body
 
     const existing = await prisma.researchPaper.findUnique({ where: { id: params.id } })
     if (!existing) {
@@ -68,16 +70,47 @@ export async function PUT(
     }
 
     const updateData: any = {}
+
+    // Slug changes are explicit, collision-checked, and leave a redirect behind
+    // (retitling must not move the URL of an already-published paper).
+    if (slug !== undefined && slug !== existing.slug) {
+      const nextSlug = slugify(String(slug))
+      if (!nextSlug) {
+        return NextResponse.json({ error: 'Slug cannot be empty' }, { status: 400 })
+      }
+      const slugTaken = await prisma.researchPaper.findUnique({ where: { slug: nextSlug } })
+      if (slugTaken) {
+        return NextResponse.json(
+          { error: 'Another paper already uses this slug' },
+          { status: 409 }
+        )
+      }
+      await prisma.slugRedirect.upsert({
+        where: { oldPath: `/research/${existing.slug}` },
+        update: { newPath: `/research/${nextSlug}`, type: 'research' },
+        create: {
+          oldPath: `/research/${existing.slug}`,
+          newPath: `/research/${nextSlug}`,
+          type: 'research',
+        },
+      })
+      updateData.slug = nextSlug
+    }
+
     if (title && title !== existing.title) {
       updateData.title = title
-      updateData.slug = slugify(title)
     }
     if (abstract !== undefined) updateData.abstract = abstract
     if (content !== undefined) updateData.content = content
     if (pdfUrl !== undefined) updateData.pdfUrl = pdfUrl
     if (published !== undefined) {
       updateData.published = published
-      updateData.publishedAt = published ? new Date() : null
+      // First-publish time only; a normal save must not rewrite the date.
+      if (published && !existing.published) {
+        updateData.publishedAt = new Date()
+      } else if (published && !existing.publishedAt) {
+        updateData.publishedAt = new Date()
+      }
     }
     if (imageUrl !== undefined) updateData.imageUrl = imageUrl
     if (imageDisplay !== undefined) updateData.imageDisplay = imageDisplay
