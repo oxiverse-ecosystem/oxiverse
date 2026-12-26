@@ -7,7 +7,7 @@ import { getOclVersionLabel } from '@/lib/license'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'The Operator Model | Oxiverse',
+  title: 'The Operator Model',
   description: 'How partnerships work at Oxiverse: autonomous operators run validated projects under a revenue-share model bounded by the Oxiverse Constitution.',
   alternates: {
     canonical: '/operator',

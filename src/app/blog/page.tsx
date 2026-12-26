@@ -27,13 +27,13 @@ const jsonLd = {
 
 
 export const metadata: Metadata = {
-  title: 'Blog - Oxiverse',
+  title: 'Blog',
   description: 'Latest updates, tutorials, and insights from the Oxiverse team',
   alternates: {
     canonical: '/blog',
   },
   openGraph: {
-    title: 'Blog - Oxiverse',
+    title: 'Blog',
     description: 'Latest updates, tutorials, and insights from the Oxiverse team',
     type: 'website',
     url: 'https://oxiverse.com/blog',

@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'Docs - Oxiverse Ecosystem',
+  title: 'Docs',
   description: 'Documentation for all Oxiverse ecosystem products and projects.',
 }
 

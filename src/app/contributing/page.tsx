@@ -6,7 +6,7 @@ import Section from '@/components/ui/Section'
 import { getOclVersionLabel } from '@/lib/license'
 
 export const metadata: Metadata = {
-  title: 'Contributing Guide | Oxiverse',
+  title: 'Contributing Guide',
   description: 'How to contribute to Oxiverse — code, docs, research, design, and community. No CLA, no corporate capture, just open collaboration.',
   alternates: {
     canonical: '/contributing',

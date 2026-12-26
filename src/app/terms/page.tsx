@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 import TermsContent from './TermsContent'
 
 export const metadata: Metadata = {
-  title: 'Network Terms | Oxiverse',
+  title: 'Network Terms',
   description: 'Oxiverse operational guidelines, licensing, and acceptable use policies.',
   alternates: {
     canonical: '/terms',

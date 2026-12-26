@@ -7,7 +7,7 @@ import Footer from '@/components/Footer'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'Pages | Oxiverse',
+  title: 'Pages',
   description: 'Explore pages across the Oxiverse ecosystem.',
   alternates: {
     canonical: '/pages',

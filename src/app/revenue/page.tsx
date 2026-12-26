@@ -6,7 +6,7 @@ import RevenueContent from './RevenueContent'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Revenue Distribution Protocol | Oxiverse',
+  title: 'Revenue Distribution Protocol',
   description: 'The ORDP defines how Oxiverse distributes revenue to operator teams: anti-mob voting floors, adaptive consensus, and a deterministic 4-layer protocol.',
   alternates: {
     canonical: '/revenue',

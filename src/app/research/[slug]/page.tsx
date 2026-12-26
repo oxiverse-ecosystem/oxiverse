@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: ResearchPaperPageProps): Prom
 
   if (!paper) {
     return {
-      title: 'Paper Not Found - Oxiverse',
+      title: 'Paper Not Found',
     }
   }
 
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: ResearchPaperPageProps): Prom
   const formattedPubDate = pubDate.toISOString().split('T')[0].replace(/-/g, '/') // YYYY/MM/DD
 
   return {
-    title: `${paper.title} - Oxiverse`,
+    title: `${paper.title}`,
     description: paper.abstract || `Read ${paper.title} on Oxiverse`,
     alternates: {
       canonical: `${SITE_URL}/research/${params.slug}`,

@@ -6,7 +6,7 @@ import CofounderContent from './CofounderContent'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Looking for a Co-founder | Oxiverse',
+  title: 'Looking for a Co-founder',
   description: 'Join Oxiverse as a co-founder. We are building a privacy-focused, source-available ecosystem for everyone.',
   alternates: {
     canonical: '/cofounder',

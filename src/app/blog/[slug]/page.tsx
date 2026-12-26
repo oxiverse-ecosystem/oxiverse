@@ -34,12 +34,12 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   if (!blog) {
     return {
-      title: 'Post Not Found - Oxiverse',
+      title: 'Post Not Found',
     }
   }
 
   return {
-    title: `${blog.title} - Oxiverse`,
+    title: `${blog.title}`,
     description: blog.excerpt || `Read ${blog.title} on Oxiverse`,
     alternates: {
       canonical: `${SITE_URL}/blog/${params.slug}`,

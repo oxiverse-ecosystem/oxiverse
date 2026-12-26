@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 import PrivacyContent from './PrivacyContent'
 
 export const metadata: Metadata = {
-  title: 'Privacy Protocol | Oxiverse',
+  title: 'Privacy Protocol',
   description: 'Oxiverse Zero-Persistence Privacy Protocol. No storage, no tracking, total transparency.',
   alternates: {
     canonical: '/privacy',

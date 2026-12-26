@@ -6,7 +6,7 @@ import FaqContent from './FaqContent'
 import { getOclVersionLabel } from '@/lib/license'
 
 export const metadata: Metadata = {
-  title: 'System FAQ | Oxiverse',
+  title: 'System FAQ',
   description: 'Frequently Asked Questions about Oxiverse — a comprehensive, privacy-first alternative to Big Tech with search, browser, email, and docs built on data sovereignty.',
   alternates: {
     canonical: '/faq',

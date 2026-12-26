@@ -9,7 +9,7 @@ interface PageProps {
 
 export async function generateMetadata() {
   return {
-    title: 'Docs - Oxiverse Ecosystem',
+    title: 'Docs',
     description: 'Documentation for all Oxiverse ecosystem products and projects.',
   }
 }

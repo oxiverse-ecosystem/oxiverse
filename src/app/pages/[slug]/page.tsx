@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: CmsPageProps): Promise<Metada
   }
 
   return {
-    title: `${page.metaTitle || page.title} - Oxiverse`,
+    title: `${page.metaTitle || page.title}`,
     description: page.metaDescription || page.excerpt || `Learn more about ${page.title} on Oxiverse`,
     alternates: {
       canonical: `${SITE_URL}/pages/${params.slug}`,

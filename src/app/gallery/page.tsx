@@ -5,10 +5,10 @@ import Footer from '@/components/Footer'
 import GalleryClient from './GalleryClient'
 
 export const metadata: Metadata = {
-  title: 'Visual Gallery & Aesthetic Artifacts - Oxiverse',
+  title: 'Visual Gallery & Aesthetic Artifacts',
   description: 'Explore the visual artifacts, posters, and aesthetic blueprints of the Oxiverse ecosystem.',
   openGraph: {
-    title: 'Visual Gallery & Aesthetic Artifacts - Oxiverse',
+    title: 'Visual Gallery & Aesthetic Artifacts',
     description: 'Explore the visual artifacts, posters, and aesthetic blueprints of the Oxiverse ecosystem.',
   },
 }
