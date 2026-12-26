@@ -54,7 +54,7 @@ export default function AdminResearchPage() {
 
   const fetchPapers = async () => {
     try {
-      const res = await fetch('/api/research')
+      const res = await fetch('/api/research?published=all&limit=100')
       const data = await res.json()
       setPapers(data.papers || [])
     } catch (err) {

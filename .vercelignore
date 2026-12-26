@@ -1,0 +1,13 @@
+# Never upload secrets to the deployment source.
+# `.env` is encrypted, but `.env.keys` IS the decryption key — it must never
+# leave this machine. Production values come from the Vercel project settings.
+.env
+.env.*
+!.env.example
+.env.keys
+*.keys
+
+# Local-only docs and one-off scripts
+SECRETS.md
+docs/
+scripts/
