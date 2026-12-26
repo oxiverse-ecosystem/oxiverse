@@ -42,7 +42,7 @@ export default function AdminLayoutClient({
   }
 
   return (
-    <div className="flex min-h-screen bg-zinc-950 text-zinc-100 antialiased font-sans">
+    <div className="flex h-screen overflow-hidden bg-zinc-950 text-zinc-100 antialiased font-sans">
       {/* Mobile Header Bar */}
       <div className="lg:hidden fixed top-0 left-0 right-0 h-14 bg-zinc-950/95 backdrop-blur-md z-40 flex items-center px-4 justify-between border-b border-zinc-800/80">
         <div className="flex items-center gap-2.5">
@@ -70,7 +70,7 @@ export default function AdminLayoutClient({
 
       {/* Sidebar Drawer (Mobile) / Fixed Sidebar (Desktop) */}
       <div
-        className={`fixed inset-y-0 left-0 z-50 transform lg:relative lg:translate-x-0 transition-transform duration-200 ease-out ${
+        className={`fixed inset-y-0 left-0 z-50 transform lg:static lg:translate-x-0 transition-transform duration-200 ease-out ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -86,11 +86,11 @@ export default function AdminLayoutClient({
       )}
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col pt-14 lg:pt-0 min-w-0 bg-zinc-950">
+      <main className="flex-1 flex flex-col pt-14 lg:pt-0 min-w-0 h-full overflow-y-auto bg-zinc-950">
         <div className="hidden lg:block">
           <AdminTopbar />
         </div>
-        <div className="flex-1 overflow-x-hidden">
+        <div className="flex-1 min-h-0 overflow-x-hidden">
           {children}
         </div>
       </main>
