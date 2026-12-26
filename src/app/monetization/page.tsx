@@ -87,13 +87,14 @@ export default async function MonetizationPage() {
                     <h3 className="font-display text-xl font-bold text-primary-50 uppercase">Sovereign Commerce</h3>
                   </div>
                   <p className="text-primary-300 leading-relaxed text-sm mb-4 flex-1">
-                    When users express purchase intent through search, we match them with relevant products from <strong>merchant-direct affiliate programs</strong> — no ad networks, no tracking pixels, no third-party cookies. The merchant pays a commission only when a sale occurs. Users stay anonymous; we never share PII.
+                    When users express purchase intent through search, we match them with relevant products from <strong>merchant-direct affiliate programs</strong> — no ad networks, no tracking pixels, no third-party cookies. The merchant pays a commission only when a sale occurs. Click records contain no user identifier, cookie, or profile; we do not store IP addresses and we do not share click data with affiliate partners.
                   </p>
                   <ul className="space-y-2 text-xs text-primary-400 font-mono">
                     <li className="flex items-center gap-2">✓ Merchant-direct relationships only</li>
                     <li className="flex items-center gap-2">✓ No ad exchanges or RTB</li>
-                    <li className="flex items-center gap-2">✓ Zero user profiling</li>
-                    <li className="flex items-center gap-2">✓ Transparent commission model</li>
+                    <li className="flex items-center gap-2">✓ No user profiling — no user ids, cookies, or fingerprints in click records</li>
+                    <li className="flex items-center gap-2">✓ No IP addresses stored</li>
+                    <li className="flex items-center gap-2">✓ Transparent commission model and per-publisher statements</li>
                   </ul>
                 </div>
               </div>

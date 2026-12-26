@@ -119,6 +119,11 @@ export default function TermsContent() {
               ranking or result prioritization.
             </p>
             <p>
+              To calculate commissions, we record click and conversion data as described in our Privacy Policy.
+              Click records do not include your IP address, cookies, device fingerprint, or any end-user
+              identifier.
+            </p>
+            <p>
               Sponsored content, if introduced in the future, will be visually distinguished from organic results.
             </p>
           </section>

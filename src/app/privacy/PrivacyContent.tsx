@@ -58,11 +58,18 @@ export default function PrivacyContent() {
           </section>
 
           <section className="mb-12">
-            <h2>IP Logging & Networking</h2>
+            <h2>IP Addresses &amp; Logging</h2>
             <p>
-              We do not log visitor IP addresses. Our infrastructure is designed to facilitate anonymous
-              interaction by default. We have no way of identifying who you are based on your network signature.
+              Like most websites, our servers receive technical information about each request, including the
+              IP address used to connect to us. We use it only to operate the service, keep it secure, and
+              detect abuse. <strong>We do not store IP addresses in our application data.</strong> We do not use
+              IP addresses to identify you, build profiles, or target advertising.
             </p>
+            <ul>
+              <li>Request and application logs are [CONFIGURED: not to retain IP addresses / retained for N days for security and then deleted].</li>
+              <li>We do not use tracking pixels, fingerprinting, or cross-site identification.</li>
+              <li>We do not use cookies for analytics, advertising, or affiliate attribution.</li>
+            </ul>
           </section>
 
           <section className="mb-12">
@@ -97,15 +104,26 @@ export default function PrivacyContent() {
           </section>
 
           <section className="mb-12">
-            <h2>Third-Party Links & Affiliate Networks</h2>
+            <h2>Third-Party Links &amp; Affiliate Networks</h2>
             <p>
               Our search results may link to external e-commerce platforms. Clicking these links directs you
               to third-party websites governed by their own privacy policies and cookie practices. Oxiverse
               does not control and is not responsible for the data practices of these third parties.
             </p>
             <p>
-              We do not share personal data with affiliate partners. Our zero-logging and zero-persistence
-              architecture applies to all interactions on Oxiverse infrastructure.
+              When you use affiliate-linked results, Oxiverse operates an affiliate network. The link carries
+              an affiliate identifier, a programme identifier, and a per-click token. Our server records the
+              click — the affiliate, the programme, the token, the time, the destination, and, where a merchant
+              programme requires it, a coarse country — so that commissions can be calculated and disputes
+              resolved. <strong>We do not store your IP address, cookies, device fingerprints, or any end-user
+              identifier, and we do not create profiles of users.</strong> We do not sell or share click data
+              with affiliate partners. Some merchant programmes may require Oxiverse to pass specific parameters
+              to the merchant; those parameters are limited to what the merchant's programme requires and do
+              not include your identity.
+            </p>
+            <p>
+              If you believe a click record is incorrect, or want to know what is recorded, contact us and we
+              will respond as described in our Terms.
             </p>
           </section>
 
