@@ -151,7 +151,13 @@ export default function PrivacyContent() {
 
           <div className="p-6 border-2 border-accent-300/30 bg-primary-900/50 mt-16 shadow-retro-md">
             <p className="text-sm m-0">
-              Last Updated: April 2026<br />
+              Last updated: 26 December 2026
+              <br />
+              Removed third-party analytics tooling; clarified what affiliate click records contain and that
+              IP addresses are not stored.
+              <br />
+              Previously: April 2026.
+              <br /><br />
               For infrastructure-specific privacy inquiries, please refer to our
               <a href="https://codeberg.org/oxiverse" className="text-accent-300 hover:text-primary-50 ml-1">Codeberg documentation</a>.
             </p>
