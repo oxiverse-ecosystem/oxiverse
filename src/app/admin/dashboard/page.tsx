@@ -28,6 +28,17 @@ import {
   Sliders,
 } from 'lucide-react'
 
+// Process-local TTL cache for dashboard counts (per serverless instance).
+const countsCache = new Map<string, { v: any; t: number }>()
+const TTL_MS = 60_000
+const cacheGet = (k: string): any => {
+  const hit = countsCache.get(k)
+  if (!hit) return undefined
+  if (Date.now() - hit.t > TTL_MS) { countsCache.delete(k); return undefined }
+  return hit.v
+}
+const cacheSet = (k: string, v: any) => countsCache.set(k, { v, t: Date.now() })
+
 export const dynamic = 'force-dynamic'
 
 export default async function AdminDashboardPage() {
@@ -37,23 +48,38 @@ export default async function AdminDashboardPage() {
     redirect('/login')
   }
 
+  // Counts: ONE round-trip instead of ten. Previously each count was its own
+  // query and each query cost its own network round-trip to Supabase (~550ms),
+  // so the dashboard waited ~5.5s before rendering. A single UNION ALL costs
+  // ~one round-trip. Cached for 60s so repeat views are instant.
+  type CountsRow = {
+    blog_count: number; published_blogs: number; research_count: number; published_research: number;
+    project_count: number; poster_count: number; page_count: number; published_pages: number;
+    banner_count: number; active_banners: number;
+  }
+
+  const counts: CountsRow | undefined = cacheGet('dashboard')
+  if (!counts) {
+    const rows = await prisma.$queryRaw<CountsRow[]>`
+      SELECT
+        (SELECT COUNT(*) FROM "Blog")::int AS blog_count,
+        (SELECT COUNT(*) FROM "Blog" WHERE published)::int AS published_blogs,
+        (SELECT COUNT(*) FROM "ResearchPaper")::int AS research_count,
+        (SELECT COUNT(*) FROM "ResearchPaper" WHERE published)::int AS published_research,
+        (SELECT COUNT(*) FROM "Project")::int AS project_count,
+        (SELECT COUNT(*) FROM "Poster")::int AS poster_count,
+        (SELECT COUNT(*) FROM "CmsPage")::int AS page_count,
+        (SELECT COUNT(*) FROM "CmsPage" WHERE published)::int AS published_pages,
+        (SELECT COUNT(*) FROM "Banner")::int AS banner_count,
+        (SELECT COUNT(*) FROM "Banner" WHERE active)::int AS active_banners
+    `
+    cacheSet('dashboard', rows[0])
+  }
+
   const [
-    counts,
     recentBlogs,
     recentResearch,
   ] = await Promise.all([
-    prisma.$transaction([
-      prisma.blog.count(),
-      prisma.researchPaper.count(),
-      prisma.project.count(),
-      prisma.poster.count(),
-      prisma.blog.count({ where: { published: true } }),
-      prisma.researchPaper.count({ where: { published: true } }),
-      prisma.cmsPage.count(),
-      prisma.cmsPage.count({ where: { published: true } }),
-      prisma.banner.count(),
-      prisma.banner.count({ where: { active: true } }),
-    ]),
     prisma.blog.findMany({
       take: 5,
       orderBy: { createdAt: 'desc' },
@@ -79,18 +105,18 @@ export default async function AdminDashboardPage() {
     }),
   ])
 
-  const [
-    blogCount,
-    researchCount,
-    projectCount,
-    posterCount,
-    publishedBlogs,
-    publishedResearch,
-    pageCount,
-    publishedPages,
-    bannerCount,
-    activeBanners,
-  ] = counts
+  const {
+    blog_count: blogCount,
+    published_blogs: publishedBlogs,
+    research_count: researchCount,
+    published_research: publishedResearch,
+    project_count: projectCount,
+    poster_count: posterCount,
+    page_count: pageCount,
+    published_pages: publishedPages,
+    banner_count: bannerCount,
+    active_banners: activeBanners,
+  } = counts
 
   const statCards = [
     {

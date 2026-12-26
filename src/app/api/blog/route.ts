@@ -36,31 +36,36 @@ export async function GET(request: NextRequest) {
       ? { id: true, name: true, email: true }
       : { id: true, name: true }
 
-    const [blogs, total] = await Promise.all([
-      prisma.blog.findMany({
-        where,
-        take: limit,
-        skip: (page - 1) * limit,
-        orderBy: { createdAt: 'desc' },
-        include: {
-          author: {
-            select: authorSelect,
-          },
-          category: {
-            select: { name: true }
-          }
+    // Fetch one extra row to derive "has more" instead of running a COUNT(*).
+    // COUNT(*) over the filtered set is the expensive part here (full scan of
+    // the matching rows); the admin pages only need the rows, not the total.
+    const wantTotal = searchParams.get('total') === 'true'
+    const rows = await prisma.blog.findMany({
+      where,
+      take: limit + 1,
+      skip: (page - 1) * limit,
+      orderBy: { createdAt: 'desc' },
+      include: {
+        author: {
+          select: authorSelect,
         },
-      }),
-      prisma.blog.count({ where }),
-    ])
+        category: {
+          select: { name: true }
+        }
+      },
+    })
+    const hasMore = rows.length > limit
+    const blogs = hasMore ? rows.slice(0, limit) : rows
+    const total = wantTotal ? await prisma.blog.count({ where }) : null
 
     return NextResponse.json({
       blogs,
+      hasMore,
       pagination: {
         total,
         page,
         limit,
-        pages: Math.ceil(total / limit),
+        pages: total === null ? null : Math.ceil(total / limit),
       },
     })
   } catch (error) {
