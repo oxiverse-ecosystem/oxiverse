@@ -60,6 +60,14 @@ export default function AdminBlogPage() {
   const fetchBlogs = async () => {
     try {
       const res = await fetch('/api/blog?published=all&limit=100')
+      if (res.status === 401) {
+        error('Your session has expired. Please sign in again.')
+        return
+      }
+      if (!res.ok) {
+        error('Failed to load blog posts')
+        return
+      }
       const data = await res.json()
       setBlogs(data.blogs || [])
     } catch (err) {

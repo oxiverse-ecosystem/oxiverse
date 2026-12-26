@@ -55,6 +55,14 @@ export default function AdminResearchPage() {
   const fetchPapers = async () => {
     try {
       const res = await fetch('/api/research?published=all&limit=100')
+      if (res.status === 401) {
+        error('Your session has expired. Please sign in again.')
+        return
+      }
+      if (!res.ok) {
+        error('Failed to load research papers')
+        return
+      }
       const data = await res.json()
       setPapers(data.papers || [])
     } catch (err) {

@@ -294,6 +294,14 @@ export default function AdminRoadmapPage() {
   const fetchRoadmap = async () => {
     try {
       const res = await fetch('/api/roadmap')
+      if (res.status === 401) {
+        error('Your session has expired. Please sign in again.')
+        return
+      }
+      if (!res.ok) {
+        error('Failed to load roadmap')
+        return
+      }
       const data = await res.json()
       setPhases(data || [])
     } catch (err) {

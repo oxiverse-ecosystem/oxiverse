@@ -1,7 +1,8 @@
 'use client'
 
-import React, { useState, useEffect, ReactNode } from 'react'
+import React, { useState, useEffect, useRef, ReactNode } from 'react'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import AdminSidebar from './AdminSidebar'
 import AdminTopbar from './AdminTopbar'
 import { Menu } from 'lucide-react'
@@ -14,6 +15,19 @@ export default function AdminLayoutClient({
   session: any
 }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const router = useRouter()
+  const redirected = useRef(false)
+
+  // Gate the admin UI on the server session. Without it an anonymous visitor
+  // would otherwise see the full shell with empty lists (every API call 401s),
+  // and a non-admin would see admin screens with nothing loadable.
+  useEffect(() => {
+    if (redirected.current) return
+    if (!session || session.user?.role !== 'ADMIN') {
+      redirected.current = true
+      router.replace('/admin/login')
+    }
+  }, [session, router])
 
   // Optimize the admin shell: flat zinc background, clean scrolling
   useEffect(() => {
@@ -23,9 +37,9 @@ export default function AdminLayoutClient({
     }
   }, [])
 
-  if (!session) {
-    return <main className="flex-1 bg-zinc-950 min-h-screen">{children}</main>
-  }
+  if (!session || session.user?.role !== 'ADMIN') {
+      return <main className="flex-1 bg-zinc-950 min-h-screen" />
+    }
 
   return (
     <div className="flex min-h-screen bg-zinc-950 text-zinc-100 antialiased font-sans">
