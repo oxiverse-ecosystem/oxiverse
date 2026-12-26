@@ -37,9 +37,12 @@ export async function GET(request: NextRequest) {
       : { id: true, name: true }
 
     // Fetch one extra row to derive "has more" instead of running a COUNT(*).
-    // COUNT(*) over the filtered set is the expensive part here (full scan of
-    // the matching rows); the admin pages only need the rows, not the total.
+    // COUNT(*) over the filtered set is the expensive part (full scan), so we
+    // only run it when the caller is actually paginating (page > 1, where the
+    // total/pages matter for "next/prev") or asks for it explicitly. The first
+    // page of a list stays a single query.
     const wantTotal = searchParams.get('total') === 'true'
+    const paginating = page > 1
     const rows = await prisma.blog.findMany({
       where,
       take: limit + 1,
@@ -56,7 +59,7 @@ export async function GET(request: NextRequest) {
     })
     const hasMore = rows.length > limit
     const blogs = hasMore ? rows.slice(0, limit) : rows
-    const total = wantTotal ? await prisma.blog.count({ where }) : null
+    const total = (wantTotal || paginating) ? await prisma.blog.count({ where }) : null
 
     return NextResponse.json({
       blogs,

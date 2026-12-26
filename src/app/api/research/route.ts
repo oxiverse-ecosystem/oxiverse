@@ -31,10 +31,11 @@ export async function GET(request: NextRequest) {
       ? { id: true, name: true, email: true }
       : { id: true, name: true }
 
-    // Fetch one extra row to derive "has more" instead of a COUNT(*): the
-    // count is a full scan of the filtered set, and the admin pages don't
-    // need the total. Pass ?total=true to get it.
+    // COUNT(*) is a full scan of the filtered set and the expensive part, so
+    // it runs only when actually paginating (page > 1) or on request. The
+    // first page stays a single query.
     const wantTotal = searchParams.get('total') === 'true'
+    const paginating = page > 1
     const rows = await prisma.researchPaper.findMany({
       where,
       take: limit + 1,
@@ -48,7 +49,7 @@ export async function GET(request: NextRequest) {
     })
     const hasMore = rows.length > limit
     const papers = hasMore ? rows.slice(0, limit) : rows
-    const total = wantTotal ? await prisma.researchPaper.count({ where }) : null
+    const total = (wantTotal || paginating) ? await prisma.researchPaper.count({ where }) : null
 
     return NextResponse.json({
       papers,
