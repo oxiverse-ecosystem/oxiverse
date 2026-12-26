@@ -27,7 +27,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     select: { slug: true, link: true, updatedAt: true },
   })
 
-  // Static routes
+  // Static routes. No lastModified here: a build timestamp is identical for
+  // every URL on every deploy, which teaches crawlers to ignore lastmod.
+  // Pages that must revalidate carry real DB timestamps below.
   const routes = [
     '',
     '/blog',
@@ -37,22 +39,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/license',
     '/docs',
     '/cofounder',
+    '/contributing',
     '/faq',
+    '/gallery',
+    '/operator',
+    '/monetization',
+    '/revenue',
+    '/intern',
     '/pages',
     '/banners',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'daily' as const,
-    priority: route === '' ? 1 : 0.8,
+    changeFrequency: 'weekly' as const,
+    priority: route === '' ? 1 : route.startsWith('/pages') || route === '/banners' ? 0.4 : 0.8,
   }))
 
+  // NOTE: image entries are NOT emitted here. Next 14's sitemap serializer
+  // (next/dist/build/webpack/loaders/metadata/resolve-route-data.js) only
+  // writes loc/lastmod/changefreq/priority and silently drops `images`, so
+  // image sitemap entries come from /image-sitemap.xml instead.
   const blogRoutes = blogs.map((blog) => ({
     url: `${baseUrl}/blog/${blog.slug}`,
     lastModified: blog.updatedAt,
     changeFrequency: 'weekly' as const,
     priority: 0.7,
-    images: blog.imageUrl ? [blog.imageUrl] : [],
   }))
 
   const researchRoutes = researchPapers.map((paper) => ({
@@ -60,7 +70,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: paper.updatedAt,
     changeFrequency: 'weekly' as const,
     priority: 0.7,
-    images: paper.imageUrl ? [paper.imageUrl] : [],
   }))
 
   const cmsPageRoutes = cmsPages.map((page) => ({
