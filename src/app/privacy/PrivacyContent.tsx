@@ -128,11 +128,21 @@ export default function PrivacyContent() {
           </section>
 
           <section className="mb-12">
-            <h2>Analytics & Tracking</h2>
+            <h2>Analytics &amp; Tracking</h2>
             <p>
-              Oxiverse is 100% free of third-party analytics (e.g., Google Analytics, Meta Pixel). We do not
-              track your movements across the web or build behavioral profiles. Our success is measured by
-              utility, not by harvesting user metrics.
+              We do not use advertising or behavioural third-party analytics — no Google Analytics, no Meta
+              Pixel, no ad pixels, and no cross-site tracking. We do <strong>not</strong> build profiles of you,
+              target advertising at you, or sell your data.
+            </p>
+            <p>
+              We use <strong>Vercel Speed Insights</strong> to understand performance (page-load and interaction
+              metrics) so we can keep the site fast. It is a first-party performance tool, not an advertising or
+              behavioural tracker, and it is not used to build advertising profiles. If you would prefer not to
+              have performance diagnostics collected, you can [BLOCKER: state the actual opt-out route here].
+            </p>
+            <p>
+              Our affiliate click records are separate: they contain no IP address, cookie, device fingerprint,
+              or end-user identifier, as described above.
             </p>
           </section>
 

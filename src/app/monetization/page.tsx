@@ -183,14 +183,14 @@ export default async function MonetizationPage() {
                     <span className="text-red-400 text-xl">🚫</span>
                     <div>
                       <h4 className="font-bold text-primary-50 mb-1">Behavioral Targeting</h4>
-                      <p className="text-primary-300 text-sm">No cross-site tracking, fingerprinting, or building advertising profiles of any kind.</p>
+                      <p className="text-primary-300 text-sm">No cross-site tracking, fingerprinting, or building advertising profiles of any kind. Vercel Speed Insights is used for performance diagnostics only.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-primary-900/50 border border-primary-700">
                     <span className="text-red-400 text-xl">🚫</span>
                     <div>
                       <h4 className="font-bold text-primary-50 mb-1">Surveillance Capitalism</h4>
-                      <p className="text-primary-300 text-sm">No Google Analytics, Meta Pixel, or any third-party analytics that harvest user behavior.</p>
+                      <p className="text-primary-300 text-sm">No advertising or behavioural third-party analytics (no Google Analytics, no Meta Pixel, no ad pixels). We use Vercel Speed Insights only for performance diagnostics, not for advertising or profiling.</p>
                     </div>
                   </div>
                 </div>
