@@ -234,7 +234,7 @@ export default async function MonetizationPage() {
               <span>TRANSPARENCY_REPORT</span>
             </div>
             <div className="p-8 bg-primary-800">
-              <h3 className="font-display text-xl font-bold text-primary-50 mb-6 uppercase tracking-tight">Open Books, Open Source</h3>
+              <h3 className="font-display text-xl font-bold text-primary-50 mb-6 uppercase tracking-tight">Open Books, Open Code</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <h4 className="font-bold text-accent-300 mb-3 uppercase tracking-wider font-mono text-sm">Financial Transparency</h4>
@@ -248,7 +248,7 @@ export default async function MonetizationPage() {
                 <div>
                   <h4 className="font-bold text-accent-300 mb-3 uppercase tracking-wider font-mono text-sm">Technical Transparency</h4>
                   <ul className="space-y-2 text-primary-300 text-sm leading-relaxed">
-                    <li className="flex items-center gap-2">• All code on <a href="https://codeberg.org/oxiverse" className="text-accent-300 hover:underline" target="_blank" rel="noopener noreferrer">Codeberg</a></li>
+                    <li>• All code on <a href="https://github.com/oxiverse-ecosystem" className="text-accent-300 hover:underline" target="_blank" rel="noopener noreferrer">GitHub</a></li>
                     <li className="flex items-center gap-2">• Affiliate link logic auditable in source</li>
                     <li className="flex items-center gap-2">• API contracts versioned & documented</li>
                     <li className="flex items-center gap-2">• License terms in plain language ({version})</li>

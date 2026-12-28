@@ -7,7 +7,7 @@ import { motion } from 'framer-motion'
 const faqs = [
   {
     question: "What is Oxiverse?",
-    answer: "Oxiverse is a privacy-first ecosystem of open-source products including a search engine (IntentForge), browser, and productivity tools. It is architected for transparency and operates on Privacy-by-Design principles to eliminate user tracking and algorithmic bias."
+    answer: "Oxiverse is a privacy-first ecosystem of source-available products including a search engine (IntentForge), browser, and productivity tools. It is architected for transparency and operates on Privacy-by-Design principles to eliminate user tracking and algorithmic bias."
   },
   {
     question: "What is IntentForge Search?",

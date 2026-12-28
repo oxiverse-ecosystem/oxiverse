@@ -84,7 +84,7 @@ export default function FaqContent({ version }: { version: string }) {
           .
         </p>
         <p>
-          Issues and pull requests go through Codeberg only — it keeps every contribution in one auditable, open-source place.
+          Issues and pull requests go through GitHub — it keeps every contribution in one auditable, source-available place.
         </p>
       </div>
     )

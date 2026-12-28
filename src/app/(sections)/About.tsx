@@ -12,7 +12,7 @@ const personJsonLd = {
   givenName: 'Likhith',
   familyName: 'Seemala',
   image: 'https://avatars.githubusercontent.com/u/254577690?v=4',
-  description: 'Founder of Oxiverse, a privacy-first open-source ecosystem. Developer building privacy-first alternatives to big tech.',
+  description: 'Founder of Oxiverse, a privacy-first source-available ecosystem. Developer building privacy-first alternatives to big tech.',
   url: 'https://oxiverse.com',
   sameAs: [
     'https://github.com/itxLikhith',
@@ -71,7 +71,7 @@ export default function About() {
                   Oxiverse is the brainchild of Likhith, a passionate developer committed to creating privacy-first alternatives to big tech products.
                 </p>
                 <p className="text-primary-300 leading-relaxed">
-                  Every line of code is written with the belief that technology should serve users, not exploit their data. Built on open source principles, transparent practices, and an unwavering commitment to privacy.
+                  Every line of code is written with the belief that technology should serve users, not exploit their data. Built on transparency, open practices, and an unwavering commitment to privacy.
                 </p>
               </div>
             </div>

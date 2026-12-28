@@ -24,10 +24,10 @@ export const metadata: Metadata = {
     default: 'Oxiverse - Privacy-First Search & Developer Infrastructure',
     template: '%s | Oxiverse',
   },
-  description: 'Oxiverse is an open-source ecosystem featuring IntentForge—an autonomous discovery engine. Built with Privacy-by-Design, it provides secure search, browser technology, and productivity tools without tracking.',
+  description: 'Oxiverse is a source-available ecosystem featuring IntentForge—an autonomous discovery engine. Built with Privacy-by-Design, it provides secure search, browser technology, and productivity tools without tracking.',
   keywords: [
     'Oxiverse', 'IntentForge', 'Privacy-First Search Engine', 'Autonomous Discovery Engine', 
-    'Open Source Search', 'Intent Extraction', 'Self-Healing Search', 'Privacy-by-Design Infrastructure',
+    'Source-Available Search', 'Intent Extraction', 'Self-Healing Search', 'Privacy-by-Design Infrastructure',
     'GitLab Mirrors', 'Twigpine Mirror', 'Secure Productivity Suite'
   ],
   authors: [{ name: 'Likhith', url: 'https://github.com/oxiverse-ecosystem' }],
@@ -92,7 +92,7 @@ export default async function RootLayout({
       givenName: 'Likhith',
       familyName: 'Seemala',
       image: 'https://avatars.githubusercontent.com/u/254577690?v=4',
-      description: 'Founder of Oxiverse, a privacy-first open-source ecosystem. Developer building privacy-first alternatives to big tech.',
+      description: 'Founder of Oxiverse, a privacy-first source-available ecosystem. Developer building privacy-first alternatives to big tech.',
       url: 'https://oxiverse.com',
       sameAs: [
         'https://github.com/oxiverse-ecosystem',
@@ -250,7 +250,7 @@ export default async function RootLayout({
       '@type': 'WebSite',
       name: 'Oxiverse',
       url: 'https://oxiverse.com',
-      description: 'An ecosystem of open-source products, developer documentation, and research publications.',
+      description: 'An ecosystem of source-available products, developer documentation, and research publications.',
       about: [
         { '@type': 'Thing', name: 'Privacy-by-Design' },
         { '@type': 'Thing', name: 'Intent-Based Discovery' },
