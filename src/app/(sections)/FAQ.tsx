@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     question: "Is Oxiverse free to use?",
-    answer: "Yes, the Oxiverse ecosystem is free for users. It is licensed under the Oxiverse Community License (OCL) __OCL_VERSION__, which ensures the source remains available while protecting the project's privacy-first mission and community contributions."
+    answer: "Yes, the Oxiverse ecosystem is free for users. It is licensed under __OCL_VERSION__, which ensures the source remains available while protecting the project's privacy-first mission and community contributions."
   }
 ]
 

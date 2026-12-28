@@ -22,7 +22,7 @@ export default function FaqContent({ version }: { version: string }) {
     question: "What does Open Source mean for me as a user?",
     answer: (
       <span>
-        All our applications operate under the Oxiverse Community License (OCL) {version}. OCL is <strong>source-available</strong> — not an OSI-approved open source license. It means our tools stay transparent and auditable, and you can self-host for free only if you release the full stack under OCL or an OSI-approved open source license; closed-source self-hosting commercially requires a paid Commercial License. Either way, privacy-by-design is non-negotiable.
+        All our applications operate under {version}. OCL is <strong>source-available</strong> — not an OSI-approved open source license. It means our tools stay transparent and auditable, and you can self-host for free only if you release the full stack under OCL or an OSI-approved open source license; closed-source self-hosting commercially requires a paid Commercial License. Either way, privacy-by-design is non-negotiable.
       </span>
     )
   },

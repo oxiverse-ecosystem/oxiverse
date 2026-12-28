@@ -22,7 +22,7 @@ const features = [
   { id: '01', name: 'Privacy Search', description: 'Intent-driven search engine devoid of tracking, targeting, or profiling.', linkText: 'Discover Search', href: 'https://search.oxiverse.com' },
   { id: '02', name: 'Monetization', description: 'No ads. No tracking. Revenue through sovereign commerce affiliates, developer APIs, and commercial licensing — all privacy-preserving.', linkText: 'How We Sustain', href: '/monetization' },
   { id: '03', name: 'Data Autonomy', description: 'Total consent management with zero-retention policies. Your data remains yours.', linkText: 'Our Privacy Policy', href: '/privacy' },
-  { id: '04', name: 'Open Stack', description: 'Cognitive architectures, autonomous search, and privacy-first applications — all decoder-first, locally trainable, and source-available under OCL __OCL_VERSION__.', linkText: 'Audit Source Code', href: 'https://github.com/oxiverse-ecosystem' },
+  { id: '04', name: 'Open Stack', description: 'Cognitive architectures, autonomous search, and privacy-first applications — all decoder-first, locally trainable, and source-available under __OCL_VERSION__.', linkText: 'Audit Source Code', href: 'https://github.com/oxiverse-ecosystem' },
 ]
 
 export default function Features({ version }: { version: string }) {
@@ -52,7 +52,7 @@ export default function Features({ version }: { version: string }) {
           <div className="bg-primary-950/50 p-4 border border-primary-700 rounded-sm">
             <h3 className="text-[10px] font-mono font-bold text-accent-300 uppercase mb-2 tracking-widest">Protocol Summary</h3>
             <p className="text-xs text-primary-200 leading-relaxed font-medium">
-              Oxiverse is a privacy-first ecosystem built on IntentForge — an autonomous discovery engine using intent extraction and self-healing search for tracking-free results. The stack is fully open-source (GitHub) under the Oxiverse Community License (OCL) {version}. No ads, no tracking, ever.
+              Oxiverse is a privacy-first ecosystem built on IntentForge — an autonomous discovery engine using intent extraction and self-healing search for tracking-free results. The stack is source-available (GitHub) under {version}. No ads, no tracking, ever.
             </p>
           </div>
         </div>

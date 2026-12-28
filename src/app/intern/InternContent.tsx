@@ -44,7 +44,7 @@ const sections = [
     title: 'Intellectual Property & Portfolio Rights',
     body: [
       'Background IP — works, inventions, code, materials, or other intellectual property created or owned by the Intern before participation — remains the Intern\'s. Nothing in this program transfers ownership of Background IP to Oxiverse.',
-      'Contributions to Oxiverse projects are governed by the applicable project license (the Oxiverse Community License (OCL) __OCL_VERSION__ or other specified license).',
+      'Contributions to Oxiverse projects are governed by the applicable project license (__OCL_VERSION__ or other specified license).',
       'Interns may include publicly disclosed contributions and their certificate in professional portfolios and resumes, provided that such disclosure does not violate confidentiality requirements.',
     ],
   },
