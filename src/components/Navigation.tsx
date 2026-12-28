@@ -97,7 +97,7 @@ export default function Navigation() {
           </div>
 
           <div className="hidden lg:block flex-shrink-0">
-            <a href="https://codeberg.org/oxiverse/" target="_blank" rel="noopener noreferrer" className="retro-btn retro-btn-seafoam !py-1.5 !px-4 !text-xs !shadow-retro-sm">
+            <a href="https://github.com/oxiverse-ecosystem/" target="_blank" rel="noopener noreferrer" className="retro-btn retro-btn-seafoam !py-1.5 !px-4 !text-xs !shadow-retro-sm">
               Dev Access
             </a>
           </div>
@@ -141,7 +141,7 @@ export default function Navigation() {
                     }}
                   >{item.name}</Link>
                 ))}
-                <a href="https://codeberg.org/itxLikhith" target="_blank" rel="noopener noreferrer"
+                <a href="https://github.com/oxiverse-ecosystem" target="_blank" rel="noopener noreferrer"
                   className="retro-btn retro-btn-seafoam mt-4 w-full text-center"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >Access Infrastructure</a>

@@ -103,7 +103,7 @@ export default async function Ecosystem() {
             <div className="p-12 text-center bg-primary-800">
               <span className="block text-accent-300 font-mono font-bold text-xs tracking-widest mb-4 uppercase">Migration in Progress</span>
               <p className="text-primary-50 text-xl font-display mb-8 font-bold uppercase">Internal projects are being migrated to the public ecosystem.</p>
-              <Button href="https://codeberg.org/itxLikhith" target="_blank" variant="outline">
+              <Button href="https://github.com/oxiverse-ecosystem" target="_blank" variant="outline">
                 Follow Development
               </Button>
             </div>

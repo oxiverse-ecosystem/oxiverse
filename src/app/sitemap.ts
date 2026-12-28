@@ -89,7 +89,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     })
 
-    // Try to discover sub-pages from Codeberg
+    // Try to discover sub-pages from GitHub
     if (project.link?.includes('codeberg.org')) {
       const repoPath = project.link.replace('https://codeberg.org/', '').replace(/\/$/, '')
       try {

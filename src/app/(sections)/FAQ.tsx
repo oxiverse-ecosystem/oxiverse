@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     question: "Where is the Oxiverse source code hosted?",
-    answer: "The primary development repository for Oxiverse is hosted on Codeberg (codeberg.org/oxiverse). All active development, issues, and pull requests are managed through the Codeberg organization. Documentation lives in the repo under /docs and is published at docs.oxiverse.com."
+    answer: "The primary repository is on GitHub (github.com/oxiverse-ecosystem). Public mirrors are published to GitLab (gitlab.com/oxiverse) and Twigpine (node.twigpine.com); private repositories mirror to GitLab only. Documentation lives in the repo under /docs and is published at docs.oxiverse.com."
   },
   {
     question: "Why switch from a convenient service?",
@@ -74,7 +74,7 @@ export default function FAQ({ version }: { version: string }) {
 
         <div className="mt-12 text-center">
           <p className="text-xs text-primary-500 font-mono uppercase tracking-widest">
-            Detailed technical documentation is available on <a href="https://codeberg.org/oxiverse" className="text-accent-300 hover:underline">Codeberg</a>
+            Detailed technical documentation is available on <a href="https://github.com/oxiverse-ecosystem" className="text-accent-300 hover:underline">GitHub</a>
           </p>
         </div>
       </div>

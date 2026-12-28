@@ -15,7 +15,6 @@ const personJsonLd = {
   description: 'Founder of Oxiverse, a privacy-first open-source ecosystem. Developer building privacy-first alternatives to big tech.',
   url: 'https://oxiverse.com',
   sameAs: [
-    'https://codeberg.org/itxLikhith',
     'https://github.com/itxLikhith',
     'https://twitter.com/itxLikhith',
     'https://instagram.com/itxLikhith',
@@ -62,8 +61,8 @@ export default function About() {
               <h3 className="text-xl font-display text-primary-50 font-bold uppercase">Likhith</h3>
               <p className="text-xs uppercase tracking-widest text-primary-400 font-mono font-bold mt-1 mb-6">Founder &bull; Developer</p>
               <div className="flex gap-3">
-                <Button href="https://codeberg.org/oxiverse" target="_blank" size="sm">Codeberg</Button>
-                <Button variant="outline" href="https://codeberg.org/itxLikhith/intent-engine" target="_blank" size="sm">Source</Button>
+                <Button href="https://github.com/oxiverse-ecosystem" target="_blank" size="sm">GitHub</Button>
+                                <Button variant="outline" href="https://gitlab.com/oxiverse" target="_blank" size="sm">GitLab</Button>
               </div>
             </div>
             <div className="md:col-span-9">
@@ -111,7 +110,7 @@ export default function About() {
           <div className="flex flex-wrap justify-center gap-6 opacity-40 hover:opacity-100 transition-opacity duration-500">
             <div className="flex flex-col items-center">
               <span className="text-[10px] font-mono uppercase tracking-tighter text-primary-400 mb-1">Primary Source</span>
-              <a href="https://codeberg.org/oxiverse" className="text-xs font-bold text-primary-200 hover:text-accent-300">codeberg.org/oxiverse</a>
+              <a href="https://github.com/oxiverse-ecosystem" className="text-xs font-bold text-primary-200 hover:text-accent-300">github.com/oxiverse-ecosystem</a>
             </div>
             <div className="flex flex-col items-center">
               <span className="text-[10px] font-mono uppercase tracking-tighter text-primary-400 mb-1">Documentation</span>

@@ -4,7 +4,7 @@ export const siteConfig = {
   url: "https://oxiverse.com",
   ogImage: "https://oxiverse.com/og.jpg",
   links: {
-    codeberg: "https://codeberg.org/oxiverse",
+    source: "https://github.com/oxiverse-ecosystem",
     search: "https://search.oxiverse.com",
     twitter: "https://twitter.com/itxLikhith",
     github: "https://github.com/itxLikhith",
@@ -43,7 +43,7 @@ export const siteConfig = {
       },
       secondary: {
         text: "Access Source",
-        href: "https://codeberg.org/oxiverse",
+                href: "https://github.com/oxiverse-ecosystem",
       },
     },
   },

@@ -28,13 +28,13 @@ export const metadata: Metadata = {
   keywords: [
     'Oxiverse', 'IntentForge', 'Privacy-First Search Engine', 'Autonomous Discovery Engine', 
     'Open Source Search', 'Intent Extraction', 'Self-Healing Search', 'Privacy-by-Design Infrastructure',
-    'Codeberg Oxiverse', 'Secure Productivity Suite'
+    'GitLab Mirrors', 'Twigpine Mirror', 'Secure Productivity Suite'
   ],
-  authors: [{ name: 'Likhith', url: 'https://codeberg.org/itxLikhith' }],
+  authors: [{ name: 'Likhith', url: 'https://github.com/oxiverse-ecosystem' }],
   publisher: 'Oxiverse',
   openGraph: {
     title: 'Oxiverse - Privacy-First Search & Developer Infrastructure',
-    description: 'Autonomous discovery engine and privacy-first product ecosystem. Source available on Codeberg.',
+    description: 'Autonomous discovery engine and privacy-first product ecosystem. Source available on GitHub, mirrored to GitLab and Twigpine.',
     type: 'website',
     locale: 'en_US',
     url: 'https://oxiverse.com',
@@ -95,8 +95,8 @@ export default async function RootLayout({
       description: 'Founder of Oxiverse, a privacy-first open-source ecosystem. Developer building privacy-first alternatives to big tech.',
       url: 'https://oxiverse.com',
       sameAs: [
-        'https://codeberg.org/itxLikhith',
-        'https://github.com/itxLikhith',
+        'https://github.com/oxiverse-ecosystem',
+                'https://github.com/itxLikhith',
         'https://twitter.com/itxLikhith',
         'https://instagram.com/itxLikhith',
         'https://reddit.com/user/itxLikhith',
@@ -133,11 +133,11 @@ export default async function RootLayout({
         '@type': 'Person',
         '@id': 'https://oxiverse.com/#person',
         name: 'Likhith',
-        url: 'https://codeberg.org/itxLikhith'
+                url: 'https://github.com/oxiverse-ecosystem'
       },
       sameAs: [
-        'https://codeberg.org/oxiverse',
-        'https://twitter.com/itxLikhith',
+              'https://github.com/oxiverse-ecosystem',
+              'https://twitter.com/itxLikhith',
         'https://instagram.com/itxLikhith',
       ],
       address: { '@type': 'PostalAddress', addressCountry: 'IN' },
@@ -162,7 +162,7 @@ export default async function RootLayout({
       '@type': 'SoftwareSourceCode',
       name: 'Oxiverse Ecosystem',
       description: 'Primary source code for the Oxiverse privacy-first ecosystem.',
-      codeRepository: 'https://codeberg.org/oxiverse',
+      codeRepository: 'https://github.com/oxiverse-ecosystem',
       runtimePlatform: 'Next.js, Node.js, PostgreSQL',
       programmingLanguage: 'TypeScript',
       license: 'https://oxiverse.com/license',
@@ -232,7 +232,7 @@ export default async function RootLayout({
           name: 'Where is Oxiverse based?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Oxiverse is headquartered in India. While our origins lie in developer-focused projects hosted on Codeberg, we now operate as a global ecosystem dedicated to data autonomy.'
+            text: 'Oxiverse is headquartered in India and operates as a global ecosystem dedicated to data autonomy. Source code is on GitHub, with public mirrors on GitLab and Twigpine.'
           }
         },
         {

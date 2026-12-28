@@ -2,6 +2,7 @@ import lazyLoad from 'next/dynamic'
 import { Metadata } from 'next'
 import Navigation from '@/components/Navigation'
 import Hero from '@/app/(sections)/Hero'
+import Mirrors from '@/app/(sections)/Mirrors'
 import Features from '@/app/(sections)/Features'
 import UseCases from '@/app/(sections)/UseCases'
 
@@ -39,6 +40,7 @@ export default async function Home() {
       <UseCases />
       <Roadmap />
       <Ecosystem />
+      <Mirrors />
       <Research />
       <Blog />
       <About />
