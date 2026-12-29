@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     description: 'Research papers and publications from the Oxiverse team',
     type: 'website',
     url: 'https://oxiverse.com/research',
+    images: ['/og-image.png'],
   },
 }
 

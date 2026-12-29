@@ -39,11 +39,20 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://oxiverse.com',
     siteName: 'Oxiverse',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Oxiverse — privacy-first, source-available search and infrastructure',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Oxiverse - Privacy-First Search & Developer Infrastructure',
     description: 'Decentralized, privacy-first ecosystem architected for builders. No tracking, no algorithmic bias.',
+    images: ['/og-image.png'],
     creator: '@itxLikhith',
   },
   robots: {
@@ -113,7 +122,7 @@ export default async function RootLayout({
       },
       knowsAbout: [
         'Privacy-by-Design',
-        'Open Source Software',
+        'Source-Available Software',
         'Search Engine Technology',
         'Next.js',
         'TypeScript',
@@ -197,7 +206,7 @@ export default async function RootLayout({
         },
         {
           '@type': 'Question',
-          name: 'What does "Open Source" mean for me as a user?',
+          name: 'What does "source-available" mean for me as a user?',
           acceptedAnswer: {
             '@type': 'Answer',
             text: `All our applications operate under the ${oclVersion}. OCL is source-available — not an OSI-approved open source license. Our tools stay transparent and auditable, and you can self-host for free only if you release the full stack under OCL or an OSI-approved open source license; closed-source self-hosting commercially requires a paid Commercial License. Privacy-by-design is non-negotiable.`
@@ -254,7 +263,7 @@ export default async function RootLayout({
       about: [
         { '@type': 'Thing', name: 'Privacy-by-Design' },
         { '@type': 'Thing', name: 'Intent-Based Discovery' },
-        { '@type': 'Thing', name: 'Open Source Software' },
+        { '@type': 'Thing', name: 'Source-Available Software' },
         { '@type': 'Thing', name: 'Search Engine Technology' },
         { '@type': 'Thing', name: 'Data Autonomy' }
       ]

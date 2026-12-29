@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     description: 'Latest updates, tutorials, and insights from the Oxiverse team',
     type: 'website',
     url: 'https://oxiverse.com/blog',
+    images: ['/og-image.png'],
   },
 }
 

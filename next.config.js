@@ -32,12 +32,18 @@ const nextConfig = {
   trailingSlash: false,
   async redirects() {
     return [
-      {
-        source: '/posters',
-        destination: '/gallery',
-        permanent: true,
-      },
-    ]
+    {
+      source: '/posters',
+      destination: '/gallery',
+      permanent: true,
+    },
+    // Common misspelling of /monetization. Permanent so crawlers drop the old URL.
+    {
+      source: '/monitization',
+      destination: '/monetization',
+      permanent: true,
+    },
+  ]
   },
   async headers() {
     return [

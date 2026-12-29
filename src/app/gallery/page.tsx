@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Visual Gallery & Aesthetic Artifacts',
     description: 'Explore the visual artifacts, posters, and aesthetic blueprints of the Oxiverse ecosystem.',
+    images: ['/og-image.png'],
   },
 }
 

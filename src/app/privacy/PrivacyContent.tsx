@@ -66,7 +66,7 @@ export default function PrivacyContent() {
               IP addresses to identify you, build profiles, or target advertising.
             </p>
             <ul>
-              <li>Request and application logs are [CONFIGURED: not to retain IP addresses / retained for N days for security and then deleted].</li>
+              <li>Request and application logs are not retained. They are processed in memory to operate the service and detect abuse, then discarded — no IP address is written to disk, kept in application data, or available for a retention window. We do not retain IP addresses.</li>
               <li>We do not use tracking pixels, fingerprinting, or cross-site identification.</li>
               <li>We do not use cookies for analytics, advertising, or affiliate attribution.</li>
             </ul>
@@ -158,8 +158,8 @@ export default function PrivacyContent() {
               <br />
               Previously: April 2026.
               <br /><br />
-              For infrastructure-specific privacy inquiries, please refer to our
-              <a href="https://codeberg.org/oxiverse" className="text-accent-300 hover:text-primary-50 ml-1">Codeberg documentation</a>.
+              For infrastructure-specific privacy inquiries, the technical details live in the
+                            <a href="https://docs.oxiverse.com" className="text-accent-300 hover:text-primary-50 ml-1">documentation</a>.
             </p>
           </div>
         </motion.div>
