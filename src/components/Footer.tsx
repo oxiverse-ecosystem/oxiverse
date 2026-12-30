@@ -154,6 +154,7 @@ export default function Footer() {
           </div>
           <div className="flex flex-wrap gap-4 md:space-x-6">
             <Link href="/faq" className="text-xs text-primary-500 hover:text-accent-300 transition-colors uppercase tracking-wider font-mono">System FAQ</Link>
+            <Link href="/contact" className="text-xs text-primary-500 hover:text-accent-300 transition-colors uppercase tracking-wider font-mono">Contact</Link>
             <Link href="/privacy" className="text-xs text-primary-500 hover:text-accent-300 transition-colors uppercase tracking-wider font-mono">Privacy Protocol</Link>
             <Link href="/terms" className="text-xs text-primary-500 hover:text-accent-300 transition-colors uppercase tracking-wider font-mono">Network Terms</Link>
             <Link href="/license" className="text-xs text-primary-500 hover:text-accent-300 transition-colors uppercase tracking-wider font-mono">OCL License</Link>
