@@ -111,7 +111,7 @@ export default function PrivacyContent() {
               does not control and is not responsible for the data practices of these third parties.
             </p>
             <p>
-              When you use affiliate-linked results, Oxiverse operates an affiliate network. The link carries
+              When you use affiliate-linked results, Oxiverse participates in affiliate programmes. The link carries
               an affiliate identifier, a programme identifier, and a per-click token. Our server records the
               click — the affiliate, the programme, the token, the time, the destination, and, where a merchant
               programme requires it, a coarse country — so that commissions can be calculated and disputes

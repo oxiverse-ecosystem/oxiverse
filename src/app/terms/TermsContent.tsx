@@ -148,8 +148,9 @@ export default function TermsContent() {
 
           <div className="p-6 border-2 border-accent-300/30 bg-primary-900/50 mt-16 shadow-retro-md text-center">
             <p className="text-sm m-0">
-              &copy; 2026 Oxiverse Infrastructure Group.<br />
-              All rights reserved for core branding and commercial use.
+              &copy; 2026 Oxiverse Systems LLP.<br />
+                            All rights reserved for core branding and commercial use.<br />
+                            <a href="mailto:likhith@oxiverse.com" className="text-accent-300 hover:text-primary-50 underline decoration-accent-300/30 hover:decoration-accent-300">likhith@oxiverse.com</a>
             </p>
           </div>
         </motion.div>

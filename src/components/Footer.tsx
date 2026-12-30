@@ -148,8 +148,9 @@ export default function Footer() {
               </a>
             </div>
             <p className="text-[10px] text-primary-600 font-mono uppercase tracking-tight">
-              Contribute on <a href="https://github.com/oxiverse-ecosystem" target="_blank" rel="noopener noreferrer" className="hover:text-accent-400 underline decoration-primary-700 underline-offset-2">GitHub</a> — mirrored to <a href="https://gitlab.com/oxiverse" target="_blank" rel="noopener noreferrer" className="hover:text-accent-400 underline decoration-primary-700 underline-offset-2">GitLab</a> and <a href="https://node.twigpine.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent-400 underline decoration-primary-700 underline-offset-2">Twigpine</a>.
-            </p>
+                          &copy; {currentYear} Oxiverse Systems LLP &middot; likhith@oxiverse.com<br />
+                          Contribute on <a href="https://github.com/oxiverse-ecosystem" target="_blank" rel="noopener noreferrer" className="hover:text-accent-400 underline decoration-primary-700 underline-offset-2">GitHub</a> — mirrored to <a href="https://gitlab.com/oxiverse" target="_blank" rel="noopener noreferrer" className="hover:text-accent-400 underline decoration-primary-700 underline-offset-2">GitLab</a> and <a href="https://node.twigpine.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent-400 underline decoration-primary-700 underline-offset-2">Twigpine</a>.
+                        </p>
           </div>
           <div className="flex flex-wrap gap-4 md:space-x-6">
             <Link href="/faq" className="text-xs text-primary-500 hover:text-accent-300 transition-colors uppercase tracking-wider font-mono">System FAQ</Link>
