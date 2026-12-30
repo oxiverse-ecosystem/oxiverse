@@ -41,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/cofounder',
     '/contributing',
     '/faq',
+    '/about',
     '/contact',
     '/gallery',
     '/operator',
