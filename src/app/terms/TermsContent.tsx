@@ -102,11 +102,10 @@ export default function TermsContent() {
             </p>
             <p>
               For any <strong>Commercial Purposes</strong> or integrations, you must obtain explicit permission
-              prior to deployment. Contact the core developer team:
+              prior to deployment. Contact us at:
             </p>
             <ul>
               <li>Likhith: <strong>likhith@oxiverse.com</strong></li>
-              <li>Alternative: <strong>anony45.omnipresent@proton.me</strong></li>
             </ul>
           </section>
 
