@@ -75,8 +75,14 @@ export default function ContactPage() {
               >
                 WhatsApp
               </a>
+              <a
+                href="sms:+919491484790"
+                className="retro-btn !py-1.5 !px-4 !text-xs !shadow-retro-sm"
+              >
+                SMS
+              </a>
               <p className="text-[10px] text-primary-600 font-mono uppercase tracking-tight mt-3">
-                Also on the Terms: SMS +91 94914 84790
+                WhatsApp or SMS to +91 94914 84790
               </p>
             </div>
           </div>
